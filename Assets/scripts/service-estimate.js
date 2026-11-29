@@ -8,6 +8,9 @@
   const orderUrl = new URL(order.href);
   const english = document.documentElement.lang === 'en';
   const local = (ru, en) => english ? en : ru;
+  const desktopSelect = window.matchMedia('(orientation: landscape) and (hover: hover) and (pointer: fine)');
+  const forcedColors = window.matchMedia('(forced-colors: active)');
+  let dismissSelect;
   const number = new Intl.NumberFormat(english ? 'en' : 'ru');
   const formatAmount = value => number.format(value * 1000).replace(/\u00a0/g, '\u202f');
   const range = ([min, max]) => `${formatAmount(min)}–${formatAmount(max)} ₽`;
@@ -68,6 +71,7 @@
     input.className = 'estimate-field';
     field.append(label, control);
     fields.append(field);
+    return label;
   }
 
   function appendQuantity(id, title, initial) {
@@ -85,9 +89,159 @@
     const select = document.createElement('select');
     select.replaceChildren(...choices.map(([label], index) => new Option(label, index)));
     control.append(select);
-    appendField(id, title, select, control);
+    const label = appendField(id, title, select, control);
+    enhanceSelect(control, select, label);
     return () => choices[select.selectedIndex];
   }
+
+  function enhanceSelect(control, select, label) {
+    const trigger = document.createElement('button');
+    const value = document.createElement('span');
+    const popup = document.createElement('div');
+    const list = document.createElement('div');
+    label.id = `${select.id}-label`;
+    trigger.id = `${select.id}-trigger`;
+    trigger.type = 'button';
+    trigger.className = 'estimate-field estimate-select__trigger';
+    trigger.setAttribute('role', 'combobox');
+    trigger.setAttribute('aria-expanded', 'false');
+    value.id = `${select.id}-value`;
+    trigger.setAttribute('aria-labelledby', `${label.id} ${value.id}`);
+    trigger.append(value);
+    popup.className = 'estimate-select__popup';
+    popup.setAttribute('aria-hidden', 'true');
+    list.id = `${select.id}-list`;
+    list.className = 'estimate-select__list';
+    list.setAttribute('role', 'listbox');
+    list.setAttribute('aria-labelledby', label.id);
+    trigger.setAttribute('aria-controls', list.id);
+    popup.append(list);
+    control.append(trigger, popup);
+
+    const options = Array.from(select.options, (choice, index) => {
+      const option = document.createElement('div');
+      const text = document.createElement('span');
+      option.id = `${list.id}-${index}`;
+      option.className = 'estimate-select__option';
+      option.setAttribute('role', 'option');
+      text.textContent = choice.text;
+      option.append(text);
+      list.append(option);
+      return option;
+    });
+    let active = -1;
+    let leaveTimer;
+    const isOpen = () => control.hasAttribute('data-open');
+
+    function syncSelection() {
+      value.textContent = select.options[select.selectedIndex].text;
+      options.forEach((option, index) => {
+        option.setAttribute('aria-selected', String(index === select.selectedIndex));
+      });
+    }
+
+    function setActive(index) {
+      options[active]?.classList.remove('is-active');
+      active = index;
+      const option = options[active];
+      if (!option) {
+        trigger.removeAttribute('aria-activedescendant');
+        return;
+      }
+      option.classList.add('is-active');
+      trigger.setAttribute('aria-activedescendant', option.id);
+      if (option.offsetTop < list.scrollTop) list.scrollTop = option.offsetTop;
+      const bottom = option.offsetTop + option.offsetHeight;
+      if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+    }
+
+    function close() {
+      window.clearTimeout(leaveTimer);
+      control.removeAttribute('data-open');
+      popup.setAttribute('aria-hidden', 'true');
+      trigger.setAttribute('aria-expanded', 'false');
+      setActive(-1);
+      if (dismissSelect === close) dismissSelect = undefined;
+    }
+
+    function open() {
+      window.clearTimeout(leaveTimer);
+      if (trigger.hidden || isOpen()) return;
+      dismissSelect?.();
+      dismissSelect = close;
+      const bounds = control.getBoundingClientRect();
+      const below = window.innerHeight - bounds.bottom - 20;
+      const above = bounds.top - 20;
+      const placeAbove = list.scrollHeight > below && above > below;
+      control.toggleAttribute('data-above', placeAbove);
+      list.style.setProperty('--estimate-menu-space', `${Math.max(52, placeAbove ? above : below)}px`);
+      control.setAttribute('data-open', '');
+      popup.setAttribute('aria-hidden', 'false');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+
+    function choose(index) {
+      if (select.selectedIndex !== index) {
+        select.selectedIndex = index;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      close();
+      trigger.focus({ preventScroll: true });
+    }
+
+    function updateMode() {
+      close();
+      const enhanced = desktopSelect.matches && !forcedColors.matches;
+      select.hidden = enhanced;
+      trigger.hidden = popup.hidden = !enhanced;
+      label.htmlFor = enhanced ? trigger.id : select.id;
+    }
+
+    control.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') open();
+    });
+    control.addEventListener('pointerleave', () => {
+      if (isOpen()) leaveTimer = window.setTimeout(close, 120);
+    });
+    trigger.addEventListener('click', open);
+    trigger.addEventListener('blur', close);
+    trigger.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        if (isOpen() && active >= 0) choose(active);
+        else {
+          open();
+          setActive(select.selectedIndex);
+        }
+        return;
+      }
+      const moves = { ArrowDown: 1, ArrowUp: -1, Home: 0, End: options.length - 1 };
+      if (!Object.hasOwn(moves, event.key)) return;
+      event.preventDefault();
+      open();
+      const current = active < 0 ? select.selectedIndex : active;
+      const next = event.key.startsWith('Arrow') ? current + moves[event.key] : moves[event.key];
+      setActive(Math.max(0, Math.min(options.length - 1, next)));
+    });
+    list.addEventListener('mousedown', event => event.preventDefault());
+    options.forEach((option, index) => option.addEventListener('click', () => choose(index)));
+    document.addEventListener('pointerdown', event => {
+      if (isOpen() && !control.contains(event.target) && event.target !== label) close();
+    });
+    select.addEventListener('change', syncSelection);
+    desktopSelect.addEventListener('change', updateMode);
+    forcedColors.addEventListener('change', updateMode);
+    syncSelection();
+    updateMode();
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !dismissSelect) return;
+    event.preventDefault();
+    dismissSelect();
+  });
+  window.addEventListener('blur', () => dismissSelect?.());
+  window.addEventListener('resize', () => dismissSelect?.(), { passive: true });
 
   function fillResult(lines, price, message) {
     output.textContent = price;

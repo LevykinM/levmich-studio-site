@@ -120,12 +120,16 @@
 }
 .estimate-field { display: block; width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid transparent; border-radius: 20px; background: var(--surface-fill); color: #fff; font: 500 16px/1.2 Onest, sans-serif; }
 .estimate-field:focus { border-color: #fff; outline: none; }
-select.estimate-field {
+:is(select.estimate-field, .estimate-select__trigger) {
   appearance: none;
   padding-inline-end: 48px;
   cursor: pointer;
 }
 .estimate-select { position: relative; display: block; }
+.estimate-select > [hidden] { display: none; }
+.estimate-select__trigger { text-align: start; }
+.estimate-select__trigger:focus:not(:focus-visible) { border-color: transparent; }
+.estimate-select__trigger > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .estimate-select::after {
   content: "";
   position: absolute;
@@ -134,8 +138,97 @@ select.estimate-field {
   width: 24px;
   height: 24px;
   background: url("../Redesign/estimate-chevron.svg") center no-repeat;
-  transform: translateY(-50%) rotate(90deg);
+  transform: translateY(-50%) scaleY(var(--estimate-chevron-direction, 1)) rotate(90deg);
   pointer-events: none;
+}
+.estimate-select[data-open] { --estimate-chevron-direction: -1; }
+@supports selector(select:open) {
+  .estimate-select:has(> select:open) { --estimate-chevron-direction: -1; }
+}
+.estimate-select__popup {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  top: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10px;
+  visibility: hidden;
+  pointer-events: none;
+}
+.estimate-select__popup::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+}
+.estimate-select[data-above] .estimate-select__popup {
+  top: auto;
+  bottom: 100%;
+  padding: 0 0 10px;
+}
+.estimate-select[data-above] .estimate-select__popup::before { inset: auto 0 0; }
+.estimate-select[data-open] .estimate-select__popup { visibility: visible; }
+.estimate-select[data-open] .estimate-select__popup::before,
+.estimate-select[data-open] .estimate-select__list { pointer-events: auto; }
+.estimate-select__list {
+  position: relative;
+  width: max-content;
+  min-width: 60%;
+  max-width: 100%;
+  max-height: min(260px, var(--estimate-menu-space, 260px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  border-radius: 20px;
+  background: #3a3a3a;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 35%);
+  transform-origin: top right;
+  transform: scale(.28, .18);
+  opacity: 0;
+}
+.estimate-select[data-open] .estimate-select__list { transform: scale(1); opacity: 1; }
+.estimate-select__option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  min-height: 34px;
+  border-radius: 12px;
+  font: 500 16px/1.25 Onest, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-3px);
+}
+.estimate-select[data-open] .estimate-select__option { opacity: 1; transform: translateY(0); }
+.estimate-select__option::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+}
+.estimate-select__option[aria-selected='true']::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5.5 12.6 4.1 4.1 8.9-9.3' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.estimate-select__option:hover,
+.estimate-select__list:not(:hover) .estimate-select__option.is-active { background: var(--surface-fill); }
+.estimate-select__option:active { scale: .97; background: rgb(255 255 255 / 16%); }
+@media (prefers-reduced-motion: no-preference) {
+  .estimate-select::after { transition: transform .25s var(--ease-soft); }
+  .estimate-select__popup { transition: visibility 0s .23s; }
+  .estimate-select[data-open] .estimate-select__popup { transition-delay: 0s; }
+  .estimate-select__list {
+    transition: transform .23s var(--ease-soft), opacity .2s var(--ease-soft);
+  }
+  .estimate-select[data-open] .estimate-select__list {
+    transition: transform .26s cubic-bezier(.2, .8, .2, 1), opacity .22s var(--ease-soft);
+  }
+  .estimate-select__option {
+    transition: opacity .12s, transform .12s, background-color .18s var(--ease-soft), scale .18s var(--ease-soft);
+  }
+  .estimate-select[data-open] .estimate-select__option {
+    transition-delay: .26s, .26s, 0s, 0s;
+  }
 }
 @media (forced-colors: active) {
   select.estimate-field { appearance: auto; padding-inline-end: 16px; }
