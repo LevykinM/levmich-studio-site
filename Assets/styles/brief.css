@@ -104,18 +104,19 @@
 }
 
 .brief__choice img { flex: none; }
-.brief__choice--website { --brief-choice: 169 255 10; }
-.brief__choice--vibe { --brief-choice: 255 0 178; }
-.brief__choice--app { --brief-choice: 255 255 0; }
-.brief__choice--branding { --brief-choice: 255 119 0; }
-.brief__choice--bot { --brief-choice: 87 148 255; }
+.brief__choice--website { --brief-choice: 169 255 10; --brief-choice-selected: #527800; }
+.brief__choice--vibe { --brief-choice: 255 0 178; --brief-choice-selected: #c00086; }
+.brief__choice--app { --brief-choice: 255 255 0; --brief-choice-selected: #876b00; }
+.brief__choice--branding { --brief-choice: 255 119 0; --brief-choice-selected: #ba5000; }
+.brief__choice--bot { --brief-choice: 87 148 255; --brief-choice-selected: #005bdf; }
 
-.brief__choice:hover > span {
-  border-color: rgb(255 255 255 / 65%);
+.brief__choice input[name='service']:checked + span {
+  color: #fff;
+  background: var(--brief-choice-selected, #555);
 }
 
-.brief__choice input:checked + span {
-  border-color: currentColor;
+.brief__choice input[name='service']:checked + span img {
+  filter: var(--icon-accent-filter);
 }
 
 .brief__channels { margin-bottom: 10px; }
@@ -206,14 +207,6 @@
   color: #030303;
   font: 500 16px/1.25 'Onest', sans-serif;
   text-align: center;
-}
-
-.brief__button:not(:disabled):hover {
-  background: var(--accent-hot);
-}
-
-.brief__button:not(:disabled):active {
-  background: var(--accent-deep);
 }
 
 .brief__button:disabled {
@@ -369,12 +362,40 @@ html.brief-complete {
   }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .brief__choice:hover > span {
+    border-color: rgb(255 255 255 / 65%);
+  }
+
+  .brief__button:not(:disabled):hover {
+    background: var(--accent-hot);
+  }
+}
+
+.brief__button:not(:disabled):active {
+  background: var(--accent-deep);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .brief__choice > span,
-  .brief__button,
+  .brief__button {
+    transition: color .28s var(--ease-soft), border-color .28s var(--ease-soft),
+      background-color .28s var(--ease-soft), transform .34s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .brief__choice img {
+    transition: filter .28s var(--ease-soft);
+  }
+
   .brief__field :is(input, textarea) {
-    transition: color .23s var(--ease-soft), border-color .23s var(--ease-soft),
-      background-color .23s var(--ease-soft), transform .23s var(--ease-soft);
+    transition: border-color .23s var(--ease-soft), background-color .23s var(--ease-soft);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .brief__choice:hover > span,
+    .brief__button:not(:disabled):hover {
+      transform: scale(1.02);
+    }
   }
 
   .brief__choice:active > span,

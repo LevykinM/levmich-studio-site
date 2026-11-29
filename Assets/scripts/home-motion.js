@@ -9,6 +9,7 @@
   const registered = new WeakSet();
   const entryLine = .8;
   const offer = document.querySelector('.offer-page main');
+  const brief = document.querySelector('.brief');
   let frame = 0;
 
   function splitWords(element) {
@@ -88,7 +89,7 @@
   function checkEntries() {
     frame = 0;
     if (document.documentElement.dataset.pageTransition === 'hold') return;
-    if (offer) {
+    if (offer || brief) {
       for (const anchor of active.keys()) {
         if (anchor.dataset.homeRevealing === 'waiting') anchor.dataset.homeRevealing = 'playing';
       }
@@ -123,6 +124,25 @@
     offer.querySelectorAll('.offer-case').forEach(card => {
       register(card, [card], [...card.querySelectorAll(':scope > span:not(.offer-case__media)')]);
     });
+  }
+
+  if (brief) {
+    const intro = brief.querySelector('.brief__intro');
+    register(intro, [intro], [...intro.querySelectorAll('h1, p')]);
+
+    const form = brief.querySelector('.brief__form');
+    const formCopy = '.brief__label, .brief__choice [data-copy], .brief__channels .brief__choice > span, #contact-hint, .brief__button';
+    register(form, [form], [...form.querySelectorAll(formCopy)]);
+
+    const success = brief.querySelector('.brief__success');
+    const observeSuccess = new MutationObserver(() => {
+      if (success.hidden) return;
+      observeSuccess.disconnect();
+      const layers = [...success.querySelectorAll('.brief__success-art, .brief__success-copy, .brief__success-back')];
+      const copy = [...success.querySelectorAll('.brief__success-copy p, .brief__success-subtitle-en, .brief__success-back span')];
+      register(success, layers, copy);
+    });
+    observeSuccess.observe(success, { attributes: true, attributeFilter: ['hidden'] });
   }
 
   const about = document.querySelector('.studio-intro');
