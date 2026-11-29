@@ -2939,6 +2939,9 @@ body[data-lang="en"] .footer__meta-disclaimer {
   opacity: 1;
 }
 
+.dock__back svg,
+.dock__lang-arrow svg { filter: none; }
+
 /* ============================================================
    Reveal-on-scroll стартовое состояние
    ============================================================ */
