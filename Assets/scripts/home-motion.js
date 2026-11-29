@@ -121,6 +121,8 @@
     });
     const estimate = offer.querySelector('.offer-estimate');
     register(estimate, [estimate], [...estimate.querySelectorAll('h2, h3, legend, label, dt, dd, p, output, .studio-button')]);
+    const related = offer.querySelector('.offer-related');
+    if (related) register(related, [related], [...related.querySelectorAll('h2, .offer-related__link')]);
     offer.querySelectorAll('.offer-case').forEach(card => {
       register(card, [card], [...card.querySelectorAll(':scope > span:not(.offer-case__media)')]);
     });
