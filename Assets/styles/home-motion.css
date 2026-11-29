@@ -17,8 +17,8 @@
     animation: home-word-reveal .68s cubic-bezier(.16, 1, .3, 1) var(--home-word-delay) both;
   }
 
-  /* Keep the biography's layer active through the longer sequence of words. */
-  .studio-intro__text.home-motion-layer[data-home-revealing='playing'] {
+  /* Keep the layer active through the longer introductory text. */
+  :is(.studio-intro__text, .offer-intro).home-motion-layer[data-home-revealing='playing'] {
     animation-duration: 1.85s;
   }
 

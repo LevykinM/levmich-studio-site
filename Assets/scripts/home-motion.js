@@ -8,13 +8,15 @@
   const active = new Map();
   const registered = new WeakSet();
   const entryLine = .8;
+  const offer = document.querySelector('.offer-page main');
   let frame = 0;
 
   function splitWords(element) {
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     const textNodes = [];
     while (walker.nextNode()) {
-      if (walker.currentNode.nodeValue.trim()) textNodes.push(walker.currentNode);
+      const node = walker.currentNode;
+      if (node.nodeValue.trim() && !node.parentElement.closest('select')) textNodes.push(node);
     }
 
     return textNodes.flatMap(node => {
@@ -73,6 +75,12 @@
   function checkEntries() {
     frame = 0;
     if (document.documentElement.dataset.pageTransition === 'hold') return;
+    if (offer) {
+      for (const anchor of active.keys()) {
+        if (anchor.dataset.homeRevealing === 'waiting') anchor.dataset.homeRevealing = 'playing';
+      }
+      return;
+    }
     const viewport = window.innerHeight;
     const atBottom = window.scrollY + viewport >= document.documentElement.scrollHeight - 2;
     const started = [];
@@ -88,6 +96,20 @@
       }
     }
     started.forEach(anchor => { anchor.dataset.homeRevealing = 'playing'; });
+  }
+
+  if (offer) {
+    const intro = offer.querySelector('.offer-intro');
+    register(intro, [intro], [...intro.querySelectorAll('h1, p')], { inReadingOrder: true });
+    offer.querySelectorAll('.offer-included > h2, .offer-cases > h2').forEach(title => register(title, [title], [title]));
+    offer.querySelectorAll('.offer-feature').forEach(card => {
+      register(card, [card], [...card.querySelectorAll('h3, p')]);
+    });
+    const estimate = offer.querySelector('.offer-estimate');
+    register(estimate, [estimate], [...estimate.querySelectorAll('h2, h3, legend, label, dt, dd, p, output, .studio-button')]);
+    offer.querySelectorAll('.offer-case').forEach(card => {
+      register(card, [card], [...card.querySelectorAll(':scope > span:not(.offer-case__media)')]);
+    });
   }
 
   const about = document.querySelector('.studio-intro');
