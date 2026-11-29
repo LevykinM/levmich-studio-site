@@ -5,6 +5,8 @@
   if (!document.body.classList.contains('info-page')) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const desktopReading = window.matchMedia('(orientation: landscape) and (min-width: 769px)');
+  const desktopDocInset = 36;
   const shouldStartAtTop = !window.location.hash || window.location.hash === '#info-top';
   const pathLang = () => {
     const first = window.location.pathname.split('/').filter(Boolean)[0];
@@ -28,6 +30,7 @@
 
   const docs = Array.from(document.querySelectorAll('.info-doc'));
   const sideItems = Array.from(document.querySelectorAll('.info-side__item'));
+  const sideTitle = document.getElementById('info-reading-title');
   const mobileStatus = document.getElementById('info-mobile-status');
   const mobileLabel = mobileStatus?.querySelector('.info-mobile-status__label');
   const dockProgress = document.getElementById('dock-info-progress');
@@ -73,12 +76,12 @@
     scrollFrame = window.requestAnimationFrame(step);
   }
 
-  function docProgress(doc) {
+  function docProgress(doc, fromDocumentStart = false) {
     const top = doc.offsetTop;
     const height = Math.max(doc.offsetHeight, 1);
     const viewport = window.innerHeight || document.documentElement.clientHeight || 1;
     const y = window.scrollY || window.pageYOffset || 0;
-    const start = top - viewport * 0.35;
+    const start = fromDocumentStart ? Math.max(0, top - desktopDocInset) : top - viewport * 0.35;
     const end = top + height - viewport * 0.72;
     return clamp((y - start) / Math.max(end - start, 1));
   }
@@ -86,7 +89,7 @@
   function scrollToDoc(id) {
     const target = docMeta.find(meta => meta.id === id)?.doc;
     if (!target) return;
-    const offset = window.matchMedia('(orientation: portrait)').matches ? 26 : 36;
+    const offset = window.matchMedia('(orientation: portrait)').matches ? 26 : desktopDocInset;
     const top = target.getBoundingClientRect().top + window.scrollY - offset;
     animateScrollTo(top, window.matchMedia('(orientation: portrait)').matches ? 340 : 460);
   }
@@ -231,6 +234,9 @@
       item?.classList.toggle('is-active', meta.id === activeId);
       item?.classList.toggle('is-read', done);
       item?.style.setProperty('--dash', String(100 - (done ? 100 : progress * 100)));
+      if (item && desktopReading.matches) {
+        item.style.setProperty('--reading-progress', String(done ? 1 : docProgress(meta.doc, true)));
+      }
 
       document.querySelectorAll(`[data-progress-ring][data-doc="${meta.id}"]`).forEach(ring => {
         setRing(ring, progress, done);
@@ -326,7 +332,15 @@
 
   // Re-sync the pill label when the language toggles, so "К услугам"
   // becomes "To services" (and vice versa) without a scroll event.
-  new MutationObserver(requestUpdate).observe(document.body, {
+  function updateSideTitle() {
+    if (sideTitle) sideTitle.textContent = routeLang() === 'en' ? 'Reading progress' : 'Прогресс чтения';
+  }
+
+  updateSideTitle();
+  new MutationObserver(() => {
+    updateSideTitle();
+    requestUpdate();
+  }).observe(document.body, {
     attributes: true,
     attributeFilter: ['data-lang'],
   });

@@ -17,6 +17,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Host+Grotesk:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Host+Grotesk:wght@400;500;600;700;800&display=swap" /></noscript>
   <link rel="stylesheet" href="Assets/styles/style.css?v=183" />
+  <link rel="stylesheet" href="/Assets/styles/info-reading-progress.css?v=1" />
   <style>
     @media (orientation: portrait), (max-width: 768px) {
       body.info-page {
@@ -555,7 +556,8 @@
       </div>
 
       <aside class="info-side" aria-label="Документы">
-        <nav class="info-side__list" aria-label="Разделы информации">
+        <nav class="info-side__list" aria-labelledby="info-reading-title">
+          <h2 class="info-side__title" id="info-reading-title">Reading progress</h2>
           <a class="info-side__item" href="#doc-oferta" data-doc="oferta" style="--dash: 100">
             <span class="info-side__label">Договор оферты</span>
             <span class="info-progress-ring" data-progress-ring data-doc="oferta" aria-hidden="true">
@@ -735,7 +737,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="Assets/scripts/main-v2.js?v=122" defer></script>
-  <script src="Assets/scripts/info-progress.js?v=14" defer></script>
+  <script src="Assets/scripts/info-progress.js?v=15" defer></script>
   <script>
     (function() {
       function syncInfoMobileViewport() {
