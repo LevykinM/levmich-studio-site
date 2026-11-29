@@ -363,10 +363,6 @@ html.brief-complete {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .brief__channels .brief__choice:hover > span {
-    border-color: rgb(255 255 255 / 65%);
-  }
-
   .brief__button:not(:disabled):hover {
     background: var(--accent-hot);
   }
