@@ -72,6 +72,7 @@
 
   function checkEntries() {
     frame = 0;
+    if (document.documentElement.dataset.pageTransition === 'hold') return;
     const viewport = window.innerHeight;
     const atBottom = window.scrollY + viewport >= document.documentElement.scrollHeight - 2;
     const started = [];
@@ -149,6 +150,7 @@
   window.addEventListener('scroll', requestCheck, { passive: true });
   window.addEventListener('resize', requestCheck, { passive: true });
   window.addEventListener('pageshow', requestCheck);
+  window.addEventListener('levmich:page-reveal', requestCheck);
   window.addEventListener('load', requestCheck, { once: true });
   document.fonts?.ready.then(requestCheck);
   document.addEventListener('animationend', event => {

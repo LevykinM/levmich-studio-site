@@ -8,13 +8,25 @@
     pointer-events: none;
   }
 
+  html[data-page-transition='hold']::after,
   html[data-page-transition='cover']::after {
-    animation: site-cover .25s ease-in both;
     pointer-events: auto;
   }
 
+  html[data-page-transition='hold'][data-page-transition-loader] #site-loader:not(.is-hidden) {
+    z-index: 200001;
+  }
+
+  html[data-page-transition='hold'] #site-loader.is-hidden {
+    transition: none;
+  }
+
+  html[data-page-transition='cover']::after {
+    animation: site-cover .25s ease-in both;
+  }
+
   html[data-page-transition='reveal']::after {
-    animation: site-reveal .52s cubic-bezier(.22, .61, .36, 1) both;
+    animation: site-reveal .68s cubic-bezier(.45, 0, .2, 1) both;
   }
 
   @keyframes site-cover {

@@ -4,21 +4,96 @@
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const coverTime = 250;
-  const revealTime = 520;
+  const holdTime = 130;
+  const revealTime = 680;
+  let initialEntry = !reduceMotion.matches;
   let navigating = false;
-  let revealTimer;
+  let entryTimer;
   let recoveryTimer;
 
   function reveal() {
-    window.clearTimeout(revealTimer);
     if (reduceMotion.matches) {
       delete root.dataset.pageTransition;
-      return;
+    } else {
+      root.dataset.pageTransition = 'reveal';
+      entryTimer = window.setTimeout(() => {
+        delete root.dataset.pageTransition;
+      }, revealTime);
     }
-    root.dataset.pageTransition = 'reveal';
-    revealTimer = window.setTimeout(() => {
-      if (root.dataset.pageTransition === 'reveal') delete root.dataset.pageTransition;
-    }, revealTime);
+    window.dispatchEvent(new Event('levmich:page-reveal'));
+  }
+
+  function queueReveal() {
+    window.clearTimeout(entryTimer);
+    root.dataset.pageTransition = 'hold';
+    entryTimer = window.setTimeout(reveal, holdTime);
+  }
+
+  function waitForFirstView() {
+    return new Promise(resolve => {
+      const loader = document.getElementById('site-loader');
+      if (loader) {
+        // The existing loader already waits for the images in the first viewport.
+        if (loader.classList.contains('is-hidden')) {
+          resolve();
+          return;
+        }
+        const observer = new MutationObserver(() => {
+          if (loader.classList.contains('is-hidden')) finish();
+        });
+        const timeout = window.setTimeout(() => {
+          loader.classList.add('is-hidden');
+          finish();
+        }, 2600);
+        function finish() {
+          observer.disconnect();
+          window.clearTimeout(timeout);
+          resolve();
+        }
+        observer.observe(loader, { attributes: true, attributeFilter: ['class'] });
+        return;
+      }
+
+      if (document.readyState === 'complete') {
+        resolve();
+        return;
+      }
+      // Allow the page to appear if a resource outside the first view is slow.
+      const timeout = window.setTimeout(finish, 700);
+      function finish() {
+        window.removeEventListener('load', finish);
+        window.clearTimeout(timeout);
+        resolve();
+      }
+      window.addEventListener('load', finish, { once: true });
+    });
+  }
+
+  async function enter() {
+    await waitForFirstView();
+    if (!initialEntry) return;
+    initialEntry = false;
+    delete root.dataset.pageTransitionLoader;
+    queueReveal();
+  }
+
+  function cover() {
+    initialEntry = false;
+    window.clearTimeout(entryTimer);
+    delete root.dataset.pageTransitionLoader;
+    root.dataset.pageTransition = 'cover';
+    return new Promise(resolve => {
+      const timeout = window.setTimeout(finish, coverTime + 70);
+      function finish() {
+        root.removeEventListener('animationend', onAnimationEnd);
+        window.clearTimeout(timeout);
+        resolve();
+      }
+      function onAnimationEnd(event) {
+        if (event.animationName === 'site-cover') finish();
+      }
+      root.addEventListener('animationend', onAnimationEnd);
+    });
   }
 
   function canAnimate(url) {
@@ -29,7 +104,7 @@
     return url.pathname !== window.location.pathname || url.search !== window.location.search;
   }
 
-  function navigate(href) {
+  async function navigate(href) {
     const url = new URL(href, document.baseURI);
     if (!canAnimate(url) || reduceMotion.matches) {
       window.location.assign(url.href);
@@ -37,15 +112,13 @@
     }
     if (navigating) return;
     navigating = true;
-    root.dataset.pageTransition = 'cover';
-    window.setTimeout(() => {
-      window.location.assign(url.href);
-      // The original page is still active if the browser cancels navigation.
-      recoveryTimer = window.setTimeout(() => {
-        navigating = false;
-        reveal();
-      }, 2400);
-    }, coverTime);
+    await cover();
+    window.location.assign(url.href);
+    // The original page is still active if the browser cancels navigation.
+    recoveryTimer = window.setTimeout(() => {
+      navigating = false;
+      queueReveal();
+    }, 2400);
   }
 
   async function swap(change) {
@@ -53,23 +126,34 @@
       change();
       return;
     }
-    root.dataset.pageTransition = 'cover';
-    await new Promise(resolve => window.setTimeout(resolve, coverTime));
+    await cover();
     try {
       change();
     } finally {
-      reveal();
+      queueReveal();
     }
   }
 
   window.levmichPageTransition = { navigate, swap };
-  reveal();
+  if (initialEntry) {
+    root.dataset.pageTransition = 'hold';
+    if (!document.referrer || new URL(document.referrer).origin !== window.location.origin) {
+      root.dataset.pageTransitionLoader = '';
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', enter, { once: true });
+    } else {
+      enter();
+    }
+  }
 
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     window.clearTimeout(recoveryTimer);
     navigating = false;
-    reveal();
+    initialEntry = false;
+    if (!reduceMotion.matches) queueReveal();
+    else reveal();
   });
 
   window.addEventListener('click', event => {
