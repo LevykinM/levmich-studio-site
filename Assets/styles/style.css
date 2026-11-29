@@ -17,7 +17,7 @@
 
 /* ---------- Tokens ------------------------------------------------ */
 :root {
-  --bg:            #0a0a0a; /* Figma Back_Ground_Black */
+  --bg:            #020202;
   --bg-card:       #141416;
   --bg-card-2:     #1b1b1e;
   --line:          #26262b;
@@ -57,7 +57,7 @@
 /* ---------- Reset ------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-html { scrollbar-gutter: stable; }
+html { background-color: var(--bg); scrollbar-gutter: stable; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -89,7 +89,7 @@ p { margin: 0; }
   place-items: stretch;
   padding: 0;
   overflow: hidden;
-  background: #0a0a0a;
+  background: var(--bg);
   color: #fff;
   opacity: 1;
   visibility: visible;
@@ -110,7 +110,7 @@ p { margin: 0; }
   min-height: 0;
   overflow: hidden;
   border: 0;
-  background: #0a0a0a;
+  background: var(--bg);
   isolation: isolate;
 }
 .site-loader__caption {
@@ -202,7 +202,7 @@ p { margin: 0; }
   .site-loader {
     overflow: hidden;
     padding: 0;
-    background: #0a0a0a;
+    background: var(--bg);
   }
   .site-loader__inner {
     --loader-x: clamp(28px, 9.2vw, 38px);
@@ -214,7 +214,7 @@ p { margin: 0; }
     overflow: hidden;
     border: 0;
     padding: 0;
-    background: #0a0a0a;
+    background: var(--bg);
   }
   .site-loader__caption {
     display: none;
@@ -290,7 +290,7 @@ html.error-html {
 body.error-page {
   min-height: 100svh;
   overflow: hidden;
-  background: #050505;
+  background: var(--bg);
   color: #fff;
 }
 
@@ -312,7 +312,7 @@ body.error-page {
   min-height: 100svh;
   overflow: hidden;
   border: 0;
-  background: #050505;
+  background: var(--bg);
 }
 
 .not-found__top {
@@ -1013,7 +1013,7 @@ body[data-lang="en"] .hero__info-body {
    ABOUT
    ============================================================ */
 .about {
-  background: #0a0a0a;
+  background: var(--bg);
   font-family: 'Onest', var(--font-main);
 }
 .about__inner {
@@ -4269,7 +4269,6 @@ body[data-lang="en"] .footer__meta-disclaimer {
    951 wide. У части кейсов есть строка "Было разработано" из 3 карточек.
    ============================================================ */
 body.case-page {
-  --bg: #020202;
   background: var(--bg);
   color: #fff;
   min-height: 100vh;

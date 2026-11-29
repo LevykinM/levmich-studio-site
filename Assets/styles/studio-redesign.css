@@ -6,8 +6,7 @@
 body[data-page-version="v3"] .hero,
 .studio-intro,
 .home-services,
-body[data-page-version="v3"] .portfolio,
-body[data-page-version="v3"] .footer { background-color: #020202; }
+body[data-page-version="v3"] .portfolio { background-color: var(--bg); }
 
 .studio-intro,
 .home-services,

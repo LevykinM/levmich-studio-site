@@ -4,7 +4,7 @@
     position: fixed;
     z-index: 200000;
     inset: 0;
-    background: #020202;
+    background: var(--bg);
     pointer-events: none;
   }
 

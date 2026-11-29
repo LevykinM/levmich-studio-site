@@ -1,5 +1,4 @@
 .brief-page {
-  background: #020202;
   color-scheme: dark;
 }
 
@@ -228,7 +227,6 @@ html.brief-complete {
 
 .brief.is-complete {
   padding: 0;
-  background: #0a0a0a;
 }
 
 .brief__success.not-found {
@@ -238,7 +236,6 @@ html.brief-complete {
   gap: clamp(24px, 3vw, 56px);
   width: 100%;
   padding: clamp(24px, 4.33svh, 40px) var(--brief-success-pad);
-  background: #0a0a0a;
   align-items: stretch;
 }
 
@@ -316,7 +313,6 @@ html.brief-complete {
 
 .brief-page .footer {
   margin-top: 100px;
-  background: #020202;
 }
 
 @media (max-width: 600px) {
