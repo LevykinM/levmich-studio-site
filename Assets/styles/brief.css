@@ -104,19 +104,20 @@
 }
 
 .brief__choice img { flex: none; }
-.brief__choice--website { --brief-choice: 169 255 10; --brief-choice-selected: #527800; }
-.brief__choice--vibe { --brief-choice: 255 0 178; --brief-choice-selected: #c00086; }
-.brief__choice--app { --brief-choice: 255 255 0; --brief-choice-selected: #876b00; }
-.brief__choice--branding { --brief-choice: 255 119 0; --brief-choice-selected: #ba5000; }
-.brief__choice--bot { --brief-choice: 87 148 255; --brief-choice-selected: #005bdf; }
+.brief__choice--website { --brief-choice: 169 255 10; }
+.brief__choice--vibe { --brief-choice: 255 0 179; }
+.brief__choice--app { --brief-choice: 255 255 0; }
+.brief__choice--branding { --brief-choice: 255 119 0; }
+.brief__choice--bot { --brief-choice: 87 148 255; }
+.brief__choice--other { --brief-choice-selected: #555; --brief-choice-selected-text: #fff; }
 
 .brief__choice input[name='service']:checked + span {
-  color: #fff;
-  background: var(--brief-choice-selected, #555);
+  color: var(--brief-choice-selected-text, #000);
+  background: var(--brief-choice-selected, rgb(var(--brief-choice)));
 }
 
 .brief__choice input[name='service']:checked + span img {
-  filter: var(--icon-accent-filter);
+  filter: brightness(0);
 }
 
 .brief__channels { margin-bottom: 10px; }
@@ -127,10 +128,6 @@
 .brief__button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
-}
-
-.brief__choice input[name='service']:focus-visible + span {
-  outline-color: currentColor;
 }
 
 .brief__field {
@@ -367,10 +364,6 @@ html.brief-complete {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .brief__choice:hover > input[name='service'] + span {
-    border-color: currentColor;
-  }
-
   .brief__channels .brief__choice:hover > span {
     border-color: rgb(255 255 255 / 65%);
   }
@@ -406,7 +399,7 @@ html.brief-complete {
     }
   }
 
-  .brief__choice:active > span,
+  .brief__channels .brief__choice:active > span,
   .brief__button:not(:disabled):active {
     transform: scale(.97);
   }
