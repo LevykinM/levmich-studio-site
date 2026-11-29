@@ -12,8 +12,8 @@ body[data-page-version="v3"] .portfolio { background-color: var(--bg); }
 .home-services,
 body[data-page-version="v3"] .portfolio { font-family: Onest, sans-serif; }
 
-body[data-page-version="v3"] .footer__info-card { background: rgb(255 255 255 / 8%); }
-body[data-page-version="v3"] .footer__info-card:hover { background: rgb(255 255 255 / 12%); }
+:is(body[data-page-version="v3"], .offer-page) .footer__info-card { background: var(--surface-fill); }
+:is(body[data-page-version="v3"], .offer-page) .footer__info-card:hover { background: rgb(255 255 255 / 12%); }
 
 .studio-intro {
   padding-block: 140px 40px;
@@ -69,7 +69,7 @@ body[data-page-version="v3"] .footer__info-card:hover { background: rgb(255 255 
 
 .studio-intro__roles li {
   padding: 4px 10px;
-  background: rgb(255 255 255 / 8%);
+  background: var(--surface-fill);
   border-radius: 20px;
   font-size: 20px;
   line-height: normal;
@@ -77,7 +77,7 @@ body[data-page-version="v3"] .footer__info-card:hover { background: rgb(255 255 
 
 .studio-intro__text p {
   margin-top: 20px;
-  color: rgb(255 255 255 / 70%);
+  color: var(--body-copy-color);
   font-size: 18px;
   line-height: normal;
 }
@@ -113,7 +113,7 @@ body[data-page-version="v3"] .portfolio__title {
   min-height: 336px;
   padding: 30px;
   border-radius: 40px;
-  background: rgb(255 255 255 / 8%);
+  background: var(--surface-fill);
 }
 
 .home-service h3 {
@@ -142,7 +142,7 @@ body[data-page-version="v3"] .portfolio__title {
 
 .home-service__description {
   margin-top: 14px;
-  color: rgb(255 255 255 / 70%);
+  color: var(--body-copy-color);
   font-size: 18px;
   font-weight: 400;
   line-height: normal;
@@ -190,7 +190,7 @@ body[data-page-version="v3"] .portfolio__title {
 body[data-page-version="v3"] .portfolio { padding-top: 140px; padding-bottom: 40px; }
 body[data-page-version="v3"] .portfolio__inner { width: min(1180px, 100%); gap: 20px; }
 body[data-page-version="v3"] .portfolio__title { align-self: end; text-align: right; }
-body[data-page-version="v3"] .portfolio-case__media { aspect-ratio: 380 / 533; }
+body[data-page-version="v3"] .portfolio-case__media { aspect-ratio: 380 / 533; background: var(--surface-fill); }
 body[data-page-version="v3"] .portfolio-case__title {
   width: 100%;
   font-size: clamp(20px, 2.08vw, 30px);
