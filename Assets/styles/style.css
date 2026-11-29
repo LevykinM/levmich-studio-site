@@ -2308,6 +2308,7 @@ body[data-lang="en"] .footer__meta-disclaimer {
   justify-content: center;
   line-height: 1;
 }
+.dock__lang-arrow,
 .dock__lang-target {
   max-width: 0;
   opacity: 0;
@@ -2322,7 +2323,6 @@ body[data-lang="en"] .footer__meta-disclaimer {
   width: 10px;
   height: 10px;
   flex: 0 0 10px;
-  margin-inline-start: 6px;
 }
 .dock__lang-arrow svg {
   display: block;
@@ -2331,18 +2331,14 @@ body[data-lang="en"] .footer__meta-disclaimer {
   color: inherit;
 }
 
-@media (orientation: landscape) {
-  .dock__lang-btn:hover,
-  .dock__lang-btn:focus-visible {
+@media (hover: hover) and (pointer: fine) {
+  .dock__lang-btn:hover {
     min-width: 116px;
     gap: 10px;
     background: var(--accent);
-    color: var(--on-accent);
+    color: #000;
   }
-  .dock__lang-btn:is(:hover, :focus-visible) .dock__lang-arrow {
-    margin-inline-start: 0;
-  }
-  .dock__lang-btn:is(:hover, :focus-visible) .dock__lang-target {
+  .dock__lang-btn:hover :is(.dock__lang-arrow, .dock__lang-target) {
     max-width: 24px;
     opacity: 1;
     transform: translateX(0);
@@ -4039,6 +4035,12 @@ body[data-lang="en"] .footer__meta-disclaimer {
   .dock__lang-target {
     display: none;
   }
+  @media (hover: hover) and (pointer: fine) {
+    .dock__lang-btn:hover {
+      min-width: 0;
+      gap: 6px;
+    }
+  }
   .dock[data-state="open"] .burger span:nth-child(1) {
     top: 4px;
     transform: translateX(-50%);
@@ -4337,13 +4339,16 @@ body.case--azim    { --case-accent: #00B9B3; }
   height: 42px;
   border-radius: 20px;
   background: var(--accent);
-  color: var(--on-accent);
+  color: #000;
   flex-shrink: 0;
   text-decoration: none;
-  transition: background .25s var(--ease-soft);
 }
-.dock__back:hover  { background: var(--accent-hot); }
-.dock__back:active { background: var(--accent-deep); }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .dock__back { transition: transform .34s cubic-bezier(.2, .8, .2, 1); }
+  .dock__back:hover { transform: scale(1.03); }
+}
+
 .dock__back svg {
   width: 24px;
   height: 24px;
@@ -5582,7 +5587,6 @@ body.info-page .info-complete.is-visible {
   .dock__menu-btn,
   .dock__lang-btn,
   .dock__magnet,
-  .dock__back,
   .dock__behance-button,
   .dock__info-progress,
   .dock__menu-list a,
@@ -5604,7 +5608,6 @@ body.info-page .info-complete.is-visible {
   .dock__menu-btn,
   .dock__lang-btn,
   .dock__magnet,
-  .dock__back,
   .dock__behance-button,
   .dock__info-progress,
   .dock__menu-list a,
@@ -5644,7 +5647,6 @@ body.info-page .info-complete.is-visible {
   .dock__menu-btn,
   .dock__lang-btn,
   .dock__magnet,
-  .dock__back,
   .dock__behance-button,
   .dock__info-progress,
   .dock__menu-list a,
@@ -5666,7 +5668,6 @@ body.info-page .info-complete.is-visible {
     .dock__menu-btn,
     .dock__lang-btn,
     .dock__magnet,
-    .dock__back,
     .dock__behance-button,
     .dock__info-progress,
     .dock__menu-list a,

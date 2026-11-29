@@ -140,7 +140,6 @@
       '.dock__menu-btn',
       '.dock__lang-btn',
       '.dock__magnet',
-      '.dock__back',
       '.dock__behance-button',
       '.dock__info-progress',
       '.dock__menu-list a',
