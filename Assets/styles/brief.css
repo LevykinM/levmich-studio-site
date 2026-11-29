@@ -129,6 +129,10 @@
   outline-offset: 3px;
 }
 
+.brief__choice input[name='service']:focus-visible + span {
+  outline-color: currentColor;
+}
+
 .brief__field {
   position: relative;
 }
@@ -363,7 +367,11 @@ html.brief-complete {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .brief__choice:hover > span {
+  .brief__choice:hover > input[name='service'] + span {
+    border-color: currentColor;
+  }
+
+  .brief__channels .brief__choice:hover > span {
     border-color: rgb(255 255 255 / 65%);
   }
 
