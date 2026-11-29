@@ -2326,8 +2326,8 @@ body[data-lang="en"] .footer__meta-disclaimer {
 }
 .dock__lang-arrow svg {
   display: block;
-  width: 6px;
-  height: 10px;
+  width: 8px;
+  height: 12px;
   color: inherit;
 }
 
@@ -2338,6 +2338,7 @@ body[data-lang="en"] .footer__meta-disclaimer {
     background: var(--accent);
     color: #000;
   }
+  .dock__lang-btn:hover .dock__lang-arrow path { stroke: #000; }
   .dock__lang-btn:hover :is(.dock__lang-arrow, .dock__lang-target) {
     max-width: 24px;
     opacity: 1;
@@ -4354,7 +4355,7 @@ body.case--azim    { --case-accent: #00B9B3; }
   height: 24px;
   display: block;
 }
-.dock__back path { stroke: currentColor; }
+.dock__back path { stroke: #000; }
 
 /* ----- Анимации появления (управляются case-animations.js) -----
    Базовое состояние — невидимо/смещено. JS снимает класс .is-in (через
@@ -5841,11 +5842,19 @@ body:not(.case-page):not(.info-page) {
   }
 }
 
-@media (orientation: portrait), (max-width: 768px) {
-  .services .service,
+@media (orientation: portrait) {
   .portfolio-case,
   .portfolio-case[data-case],
   .portfolio-case:is(:hover, :focus-within) {
+    translate: none !important;
+    transition: none !important;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+  }
+}
+
+@media (orientation: portrait), (max-width: 768px) {
+  .services .service {
     translate: none !important;
     transition: none !important;
     backface-visibility: hidden;

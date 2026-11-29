@@ -10,7 +10,8 @@
   const $  = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isPortrait = () => window.innerWidth < window.innerHeight;
+  const portraitLayout = window.matchMedia('(orientation: portrait)');
+  const isPortrait = () => portraitLayout.matches;
   const langCodes = new Set(['ru', 'en']);
   const navigate = href => {
     if (window.levmichPageTransition) window.levmichPageTransition.navigate(href);
@@ -1912,26 +1913,20 @@
     const cards = $$('.hero__card', track);
     if (cards.length < 3) return;
 
-    // --- Динамические слоты по viewport ---
-    // Hero всегда 100vh. Desktop держит Figma-пропорции карточек,
-    // чтобы бренд сверху не конфликтовал с кейсами на широких экранах.
+    // Scale the landscape composition as one unit, including its outer margins and gaps.
     function computeSlots() {
-      const vw = window.innerWidth;
+      const vw = heroEl.clientWidth;
       const vh = window.innerHeight;
       const isMobile = isPortrait();
-      const mH = isMobile ? 10 : 20;
-      const mV = isMobile ? 30 : 40;
-      const gap = isMobile ? 10 : 20;
-      const availW = vw - 2*mH;
-      const availH = vh - 2*mV;
 
       if (isMobile) {
-        const bigY = Math.round(mV + 227);
+        const gap = 10;
+        const bigY = 257;
         const maxBigByWidth = vw >= 700 ? 620 : 340;
         // Mobile browser chrome changes viewport height while scrolling.
         // Keep Hero card geometry width-driven so cards start at the final
         // expanded size and do not jump when the address bar collapses.
-        const bigW = Math.min(maxBigByWidth, Math.max(290, vw - 62));
+        const bigW = Math.min(maxBigByWidth, Math.max(290, vw - 62), vw - 20);
         const bigH = Math.round(bigW * (500 / 340));
         const smallW = Math.round(bigW * (180 / 340));
         const smallH = Math.round(smallW * (250 / 180));
@@ -1959,9 +1954,12 @@
       const figmaSmallH = 515;
       const peekRatio = 0.42;
       const figmaPeekW = figmaSmallW * peekRatio;
-      const figmaVisibleW = figmaBigW + 2*figmaSmallW + 2*figmaPeekW + 4*gap;
-
-      const scale = Math.min(1, availW / figmaVisibleW, availH / figmaBigH);
+      const figmaGap = 20;
+      const figmaMarginX = 20;
+      const figmaMarginY = 40;
+      const figmaVisibleW = figmaBigW + 2*figmaSmallW + 2*figmaPeekW + 4*figmaGap;
+      const scale = Math.min(1, vw / (figmaVisibleW + 2*figmaMarginX), vh / (figmaBigH + 2*figmaMarginY));
+      const gap = figmaGap * scale;
       const bigW = figmaBigW * scale;
       const bigH = figmaBigH * scale;
       const smallW = figmaSmallW * scale;
@@ -1969,10 +1967,10 @@
       const peekW = figmaPeekW * scale;
       const frameW = bigW + 2*smallW + 2*peekW + 4*gap;
 
-      const startX = Math.max(mH, (vw - frameW) / 2);
+      const startX = (vw - frameW) / 2;
       const leftPeekX = startX - (smallW - peekW);
       const bigX = leftPeekX + smallW + gap;
-      const bigY = mV;
+      const bigY = figmaMarginY * scale;
       const smallY = bigY + bigH - smallH;     // выровнены по нижнему краю big
 
       const stX = bigX + bigW + gap;
@@ -1992,7 +1990,7 @@
         // Hero at 100vh then creates a large empty area before About. Let the
         // section follow its actual content height; height-limited layouts
         // still resolve to exactly the viewport height.
-        heroH: Math.min(vh, Math.max(480, Math.round(bigY + bigH + mV))),
+        heroH: Math.min(vh, Math.ceil(2*bigY + bigH)),
         mobile: false,
         gap,
         scale,
@@ -2014,9 +2012,10 @@
       if (brand) {
         // Brand span = от левого края slot-1 до правого края slot-2
         if (IS_MOBILE) {
-          brand.style.left  = Math.max(10, (window.innerWidth - 284) / 2) + 'px';
+          const brandW = Math.min(284, heroEl.clientWidth - 20);
+          brand.style.left  = (heroEl.clientWidth - brandW) / 2 + 'px';
           brand.style.top   = '40px';
-          brand.style.width = '284px';
+          brand.style.width = brandW + 'px';
         } else {
           const brandW = SLOTS[2].x + SLOTS[2].w - SLOTS[1].x;
           brand.style.left  = SLOTS[1].x + 'px';
@@ -2161,6 +2160,8 @@
       const modeChanged = nextMobile !== lastHeroMobile;
       if (nextMobile && !widthChanged && !modeChanged) return;
 
+      // Settle the current rotation against its original slots before changing their count.
+      activeHeroTimeline?.progress(1);
       lastHeroWidth = nextWidth;
       lastHeroMobile = nextMobile;
       const computed = computeSlots();

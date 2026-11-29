@@ -163,7 +163,7 @@
       portrait.addEventListener('error', revealPortrait, { once: true });
     }
 
-    const singleColumn = window.matchMedia('(orientation: portrait), (max-width: 768px)');
+    const singleColumn = window.matchMedia('(orientation: portrait)');
     const biography = { element: bio, line: .68 };
     register(portraits, [portraits], [], {
       getTrigger: () => singleColumn.matches ? { element: portraits, line: entryLine } : biography,
