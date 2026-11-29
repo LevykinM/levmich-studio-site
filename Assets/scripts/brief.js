@@ -45,7 +45,7 @@
       successCopy: 'Thanks for reaching out to Levmich Studio. I’ll review your brief and get in touch using the contact details you provided.',
       successNext: 'We’ll discuss your project, clarify the details and decide where to start.',
       back: 'Back to the homepage', consult: 'Have a question?',
-      consultCopy: 'Tell me a little about your project and I’ll get in touch.', consultButton: 'Fill out the brief',
+      consultCopy: 'Leave a request — we will reply within one business day.', consultButton: 'Fill out the brief',
       navigation: 'Navigation', about: 'About me', services: 'Services', process: 'How I work', cases: 'Cases', media: 'Socials',
       disclaimer: '*Meta is designated a terrorist organization in Russia', info: 'Info',
       terms: 'Public offer', privacy: 'Privacy policy', agreement: 'User agreement',

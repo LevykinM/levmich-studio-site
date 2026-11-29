@@ -796,6 +796,7 @@
           title: 'Не нашли ответ?',
           text: 'Оставьте заявку — ответим в течение одного рабочего дня.',
           button: 'Оставить заявку',
+          process: 'Процесс работы',
           infoTitle: 'Инфо',
           docs: ['Договор оферты', 'Политика конфиденциальности', 'Пользовательское соглашение'],
         },
@@ -956,6 +957,7 @@
           title: 'Did not find the answer?',
           text: 'Leave a request — we will reply within one business day.',
           button: 'Leave a request',
+          process: 'How I work',
           infoTitle: 'Info',
           docs: ['Offer agreement', 'Privacy Policy', 'User Agreement'],
         },
@@ -1381,7 +1383,8 @@
         link.href = brief.pathname + brief.search;
       });
       setText('.footer__nav .footer__heading', d.nav.navigation);
-      setLeadingTexts('.footer__nav-item', d.nav.items);
+      setLeadingTexts('.footer__nav-item[data-scroll-target]', d.nav.items);
+      setLeadingTexts('.footer__nav-item--process', [d.footer.process]);
       setText('#footer-media-title', d.nav.media);
       setTexts('.footer__docs a', d.footer.docs);
       setText('.footer__info-card-title', d.footer.infoTitle);
