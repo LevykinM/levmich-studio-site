@@ -29,11 +29,24 @@
           phrase.append(part);
           continue;
         }
-        const word = document.createElement('span');
-        word.className = 'home-motion-word';
-        word.textContent = part;
-        phrase.append(word);
-        words.push(word);
+        // Keep non-breaking groups on one line while animating their words separately.
+        const pieces = part.split(/(\u00a0(?=[\p{L}\p{N}]))/u);
+        const group = pieces.length > 1 ? document.createElement('span') : phrase;
+        if (group !== phrase) {
+          group.className = 'home-motion-word-group';
+          phrase.append(group);
+        }
+        for (const piece of pieces) {
+          if (!piece.trim()) {
+            group.append(piece);
+            continue;
+          }
+          const word = document.createElement('span');
+          word.className = 'home-motion-word';
+          word.textContent = piece;
+          group.append(word);
+          words.push(word);
+        }
       }
       node.replaceWith(phrase);
       return words;

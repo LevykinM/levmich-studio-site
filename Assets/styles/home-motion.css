@@ -1,4 +1,5 @@
 .home-motion-word { display: inline-block; }
+.home-motion-word-group { display: inline-block; white-space: nowrap; }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-home-revealing='waiting'] { pointer-events: none; }
