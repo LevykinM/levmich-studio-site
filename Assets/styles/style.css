@@ -2324,6 +2324,7 @@ body[data-lang="en"] .footer__meta-disclaimer {
   height: 10px;
   flex: 0 0 10px;
 }
+.dock__back svg,
 .dock__lang-arrow svg {
   display: block;
   width: 8px;
@@ -4353,11 +4354,6 @@ body.case--azim    { --case-accent: #00B9B3; }
   .dock__back:hover { transform: scale(1.03); }
 }
 
-.dock__back svg {
-  width: 24px;
-  height: 24px;
-  display: block;
-}
 .dock__back path { stroke: #000; }
 
 /* ----- Анимации появления (управляются case-animations.js) -----
