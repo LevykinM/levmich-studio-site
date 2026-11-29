@@ -19,8 +19,8 @@
       kind: 'branding',
       kinds: ['branding', 'site'],
       kindLabel: 'Брендинг и сайт',
-      cover: 'Assets/Main_page/Property 1=Photo 1.webp',
-      image: '../public/figma-assets/admin-case-front.png',
+      cover: 'Assets/Main_page/Property 1=Photo 1.webp?v=img2',
+      image: '../public/figma-assets/admin-case-front.webp?v=img2',
       editUrl: './edit-case.html?id=front',
       sourceFiles: ['cases/front/index.html', 'ru/cases/front/index.html', 'en/cases/front/index.html'],
       protected: true,
@@ -36,8 +36,8 @@
       kind: 'branding',
       kinds: ['branding'],
       kindLabel: 'Грузоперевозки',
-      cover: 'Assets/Main_page/Property 1=Photo 3.webp',
-      image: '../public/figma-assets/admin-case-three.png',
+      cover: 'Assets/Main_page/Property 1=Photo 3.webp?v=img2',
+      image: '../public/figma-assets/admin-case-three.webp?v=img2',
       editUrl: './edit-case.html?id=three',
       sourceFiles: ['cases/three/index.html', 'ru/cases/three/index.html', 'en/cases/three/index.html'],
       protected: true,
@@ -53,8 +53,8 @@
       kind: 'site',
       kinds: ['site'],
       kindLabel: 'Свадебный сайт',
-      cover: 'Assets/Main_page/Property 1=Photo 2.webp',
-      image: '../public/figma-assets/admin-case-wedding.png',
+      cover: 'Assets/Main_page/Property 1=Photo 2.webp?v=img2',
+      image: '../public/figma-assets/admin-case-wedding.webp?v=img2',
       editUrl: './edit-case.html?id=wedding',
       sourceFiles: ['cases/wedding/index.html', 'ru/cases/wedding/index.html', 'en/cases/wedding/index.html'],
       protected: true,
@@ -214,7 +214,7 @@
 
   const caseImagePath = (source) => {
     const value = String(source || '').trim();
-    if (!value) return '../Assets/Main_page/Property 1=Photo 1.webp';
+    if (!value) return '../Assets/Main_page/Property 1=Photo 1.webp?v=img2';
     if (/^(https?:|data:|\/|\.{1,2}\/)/i.test(value)) return value;
     return `../${value}`;
   };

@@ -29,58 +29,15 @@
     entryTimer = window.setTimeout(reveal, holdTime);
   }
 
-  function waitForFirstView() {
-    return new Promise(resolve => {
-      const loader = document.getElementById('site-loader');
-      if (loader) {
-        // The existing loader already waits for the images in the first viewport.
-        if (loader.classList.contains('is-hidden')) {
-          resolve();
-          return;
-        }
-        const observer = new MutationObserver(() => {
-          if (loader.classList.contains('is-hidden')) finish();
-        });
-        const timeout = window.setTimeout(() => {
-          loader.classList.add('is-hidden');
-          finish();
-        }, 2600);
-        function finish() {
-          observer.disconnect();
-          window.clearTimeout(timeout);
-          resolve();
-        }
-        observer.observe(loader, { attributes: true, attributeFilter: ['class'] });
-        return;
-      }
-
-      if (document.readyState === 'complete') {
-        resolve();
-        return;
-      }
-      // Allow the page to appear if a resource outside the first view is slow.
-      const timeout = window.setTimeout(finish, 2000);
-      function finish() {
-        window.removeEventListener('load', finish);
-        window.clearTimeout(timeout);
-        resolve();
-      }
-      window.addEventListener('load', finish, { once: true });
-    });
-  }
-
-  async function enter() {
-    await waitForFirstView();
+  function enter() {
     if (!initialEntry) return;
     initialEntry = false;
-    delete root.dataset.pageTransitionLoader;
     queueReveal();
   }
 
   function cover() {
     initialEntry = false;
     window.clearTimeout(entryTimer);
-    delete root.dataset.pageTransitionLoader;
     root.dataset.pageTransition = 'cover';
     return new Promise(resolve => {
       const timeout = window.setTimeout(finish, coverTime + 70);
@@ -137,9 +94,6 @@
   window.levmichPageTransition = { navigate, swap };
   if (initialEntry) {
     root.dataset.pageTransition = 'hold';
-    if (!document.referrer || new URL(document.referrer).origin !== window.location.origin) {
-      root.dataset.pageTransitionLoader = '';
-    }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', enter, { once: true });
     } else {

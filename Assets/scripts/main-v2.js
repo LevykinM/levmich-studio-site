@@ -42,129 +42,12 @@
     return value ? `?${value}` : '';
   };
 
-  initSiteLoader();
   initCaseVideos();
   initLanguageSwitch();
   initTypographyPolish();
   initServicesNotice();
   initCaseLikes();
   initEdgeReflection();
-
-  function initSiteLoader() {
-    const loader = document.getElementById('site-loader');
-    if (!loader) return;
-
-    const percentEl = document.getElementById('site-loader-percent');
-    const segments = $$('.site-loader__progress span', loader);
-    const startedAt = performance.now();
-    // Заставка — часть оформления, но она не должна быть самым медленным
-    // звеном загрузки: минимум держим коротким, потолок — страховочный.
-    const minDuration = reduceMotion ? 250 : 420;
-    const maxDuration = 2000;
-    const holdAtStart = reduceMotion ? 0 : 180;
-    let target = 10;
-    let shown = 10;
-    let renderedProgress = 10;
-    let raf = 0;
-    let closed = false;
-
-    const render = (value) => {
-      const rounded = Math.max(renderedProgress, Math.max(0, Math.min(100, Math.round(value))));
-      renderedProgress = rounded;
-      if (percentEl) percentEl.textContent = String(rounded);
-      const filled = Math.ceil((rounded / 100) * segments.length);
-      const activeIndex = Math.max(0, filled - 1);
-      segments.forEach((segment, index) => {
-        const isFilled = index < filled;
-        segment.classList.toggle('is-filled', isFilled);
-        segment.classList.toggle('is-active', isFilled && index === activeIndex);
-      });
-    };
-
-    const updateTargetFromImages = () => {
-      if (performance.now() - startedAt < holdAtStart) return;
-      const images = Array.from(document.images || []);
-      const loaded = images.filter(img => img.complete).length;
-      const imagePart = images.length ? (loaded / images.length) * 52 : 34;
-      const readyPart = document.readyState === 'complete'
-        ? 44
-        : document.readyState === 'interactive'
-          ? 34
-          : 18;
-      target = Math.max(target, Math.min(96, imagePart + readyPart));
-    };
-
-    const finish = () => {
-      if (closed) return;
-      target = 100;
-      const elapsed = performance.now() - startedAt;
-      const delay = Math.max(0, minDuration - elapsed);
-      window.setTimeout(() => {
-        closed = true;
-        target = 100;
-      }, delay);
-    };
-
-    const tick = () => {
-      updateTargetFromImages();
-      const speed = closed ? 0.34 : 0.12;
-      shown += (target - shown) * speed;
-      if (closed && shown > 99.2) shown = 100;
-      render(shown);
-
-      if (shown >= 100) {
-        loader.classList.add('is-hidden');
-        window.setTimeout(() => loader.remove(), reduceMotion ? 0 : 780);
-        return;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-
-    if (reduceMotion) {
-      render(100);
-      loader.classList.add('is-hidden');
-      window.setTimeout(() => loader.remove(), 60);
-      return;
-    }
-
-    raf = requestAnimationFrame(tick);
-    const softPump = window.setInterval(() => {
-      if (performance.now() - startedAt < holdAtStart) return;
-      target = Math.max(target, Math.min(92, target + 7));
-      if (closed || !document.body.contains(loader)) window.clearInterval(softPump);
-    }, 260);
-
-    // Раньше заставка ждала window.load, то есть загрузки ВСЕХ ресурсов
-    // страницы — включая ролик кейса на десятки мегабайт. Теперь ждём того,
-    // что реально видно в первом экране: разобранный DOM и картинки внутри
-    // вьюпорта. window.load остаётся запасным сигналом.
-    const aboveFoldReady = () => {
-      const viewportBottom = window.innerHeight || 0;
-      return Array.from(document.images || []).every(img => {
-        if (img.complete) return true;
-        const rect = img.getBoundingClientRect();
-        const visible = rect.bottom > 0 && rect.top < viewportBottom && rect.width > 0;
-        return !visible;
-      });
-    };
-
-    const finishWhenReady = () => {
-      if (closed) return;
-      if (aboveFoldReady()) finish();
-      else window.setTimeout(finishWhenReady, 100);
-    };
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', finishWhenReady, { once: true });
-    } else {
-      finishWhenReady();
-    }
-    window.addEventListener('load', finish, { once: true });
-    window.setTimeout(finish, maxDuration);
-    window.addEventListener('pagehide', () => {
-      if (raf) cancelAnimationFrame(raf);
-    }, { once: true });
-  }
 
   function initCaseVideos() {
     const videos = $$('video[data-case-video]');

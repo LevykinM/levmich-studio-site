@@ -14,31 +14,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Host+Grotesk:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Host+Grotesk:wght@400;500;600;700;800&display=swap" /></noscript>
-  <link rel="preload" href="Assets/Case_Chess_Sphere/hero.webp" as="image" />
-  <link rel="preload" href="Assets/Case_Chess_Sphere/screen-home.webp" as="image" />
-  <link rel="stylesheet" href="Assets/styles/style.css?v=175" />
-  <link rel="stylesheet" href="/Assets/styles/page-transition.css?v=3" />
-  <script src="/Assets/scripts/page-transition.js?v=3"></script>
+  <link rel="preload" href="Assets/Case_Chess_Sphere/hero.webp?v=img2" imagesrcset="/Assets/Case_Chess_Sphere/hero-800.webp 800w, /Assets/Case_Chess_Sphere/hero.webp?v=img2 1600w" imagesizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1440px) calc(100vw - 40px), 1400px" as="image" />
+  <link rel="stylesheet" href="Assets/styles/style.css?v=176" />
+  <link rel="stylesheet" href="/Assets/styles/page-transition.css?v=4" />
+  <script src="/Assets/scripts/page-transition.js?v=4"></script>
 </head>
 <body class="case-page case--chess" data-case-id="caseChess">
-  <div class="site-loader" id="site-loader" role="status" aria-live="polite" aria-label="Сайт загружается">
-    <div class="site-loader__inner">
-      <img decoding="async" class="site-loader__logo" src="Assets/SVG_files/Levmich_Studio_Logo_01.svg" alt="" />
-      <p class="site-loader__copy"><span>Сайт загружается.</span><span>Нужно подождать</span></p>
-      <div class="site-loader__progress" aria-hidden="true">
-        <span class="is-filled is-active"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
-      <p class="site-loader__percent"><span id="site-loader-percent">10</span>%</p>
-    </div>
-  </div>
-
   <main class="case-layout">
     <h1 class="case-layout__title case-anim case-anim--title">Chess Sphere</h1>
 
     <div class="case-layout__stack">
 
       <figure class="case-banner case-banner--chess-hero case-anim case-anim--banner">
-        <img fetchpriority="high" decoding="async" src="Assets/Case_Chess_Sphere/hero.webp" alt="Chess Sphere — логотип и маскот на фирменном фоне" />
+        <img fetchpriority="high" decoding="async" src="Assets/Case_Chess_Sphere/hero.webp?v=img2" srcset="/Assets/Case_Chess_Sphere/hero-800.webp 800w, /Assets/Case_Chess_Sphere/hero.webp?v=img2 1600w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1440px) calc(100vw - 40px), 1400px" alt="Chess Sphere — логотип и маскот на фирменном фоне" />
       </figure>
 
       <section class="case-section">
@@ -48,7 +36,7 @@
 
       <section class="case-app-screen case-app-screen--image-left case-anim">
         <figure class="case-app-screen__media case-app-screen__media--single">
-          <img decoding="async" loading="lazy" src="Assets/Case_Chess_Sphere/screen-home.webp" alt="Главный экран приложения Chess Sphere" />
+          <img decoding="async" loading="lazy" src="Assets/Case_Chess_Sphere/screen-home.webp?v=img2" alt="Главный экран приложения Chess Sphere" />
         </figure>
         <div class="case-app-screen__copy">
           <h2 class="case-app-screen__title">Главный экран</h2>
@@ -62,13 +50,13 @@
           <p class="case-app-screen__text">Структурированный путь от новичка к игроку. Экран показывает прогресс по главам, не перегружая — пользователь видит что пройдено, что в процессе и что ещё закрыто.</p>
         </div>
         <figure class="case-app-screen__media case-app-screen__media--duo">
-          <img decoding="async" loading="lazy" src="Assets/Case_Chess_Sphere/screen-lessons.webp" alt="Экраны учебника в приложении Chess Sphere" />
+          <img decoding="async" loading="lazy" src="Assets/Case_Chess_Sphere/screen-lessons.webp?v=img2" alt="Экраны учебника в приложении Chess Sphere" />
         </figure>
       </section>
 
       <section class="case-app-screen case-app-screen--image-left case-anim">
         <figure class="case-app-screen__media case-app-screen__media--duo">
-          <img decoding="async" loading="lazy" src="Assets/Case_Chess_Sphere/screen-play.webp" alt="Экраны игры в приложении Chess Sphere" />
+          <img decoding="async" loading="lazy" src="Assets/Case_Chess_Sphere/screen-play.webp?v=img2" alt="Экраны игры в приложении Chess Sphere" />
         </figure>
         <div class="case-app-screen__copy">
           <h2 class="case-app-screen__title">Играть</h2>
@@ -82,7 +70,7 @@
       </section>
 
       <figure class="case-banner case-banner--chess-result case-anim case-anim--banner">
-        <img decoding="async" loading="lazy" src="Assets/Case_Chess_Sphere/result.webp" alt="Chess Sphere — визуальный образ бренда с шахматами" />
+        <img decoding="async" loading="lazy" src="Assets/Case_Chess_Sphere/result.webp?v=img2" alt="Chess Sphere — визуальный образ бренда с шахматами" />
       </figure>
 
       <section class="case-section">
@@ -201,7 +189,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="Assets/scripts/main-v2.js?v=118" defer></script>
+  <script src="Assets/scripts/main-v2.js?v=119" defer></script>
   <script src="Assets/scripts/case-animations.js?v=9" defer></script>
 
 </body>
