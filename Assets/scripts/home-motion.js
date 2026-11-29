@@ -38,30 +38,31 @@
     });
   }
 
-  function prepareText(elements) {
-    for (const element of elements) {
-      if (element.querySelector('.home-motion-word')) continue;
-      const words = splitWords(element);
-      const stagger = Math.min(55, 260 / Math.max(1, words.length - 1));
+  function prepareText(elements, inReadingOrder = false) {
+    const phrases = elements.filter(element => !element.querySelector('.home-motion-word')).map(splitWords);
+    const sequences = inReadingOrder ? [phrases.flat()] : phrases;
+    for (const words of sequences) {
+      const maxDelay = inReadingOrder ? 1140 : 260;
+      const stagger = Math.min(55, maxDelay / Math.max(1, words.length - 1));
       words.forEach((word, index) => {
         word.style.setProperty('--home-word-delay', `${stagger * index}ms`);
       });
     }
   }
 
-  function register(anchor, layers, text) {
+  function register(anchor, layers, text, { inReadingOrder = false, getTrigger } = {}) {
     if (registered.has(anchor)) return;
     registered.add(anchor);
-    prepareText(text);
+    prepareText(text, inReadingOrder);
     layers.forEach(layer => layer.classList.add('home-motion-layer'));
     anchor.dataset.homeRevealing = 'waiting';
-    active.set(anchor, layers);
+    active.set(anchor, { layers, getTrigger });
     requestCheck();
   }
 
   function finish(anchor) {
     delete anchor.dataset.homeRevealing;
-    active.get(anchor).forEach(layer => layer.classList.remove('home-motion-layer'));
+    active.get(anchor).layers.forEach(layer => layer.classList.remove('home-motion-layer'));
     active.delete(anchor);
   }
 
@@ -74,12 +75,14 @@
     const viewport = window.innerHeight;
     const atBottom = window.scrollY + viewport >= document.documentElement.scrollHeight - 2;
     const started = [];
-    for (const [anchor, layers] of active) {
+    for (const [anchor, entry] of active) {
       if (anchor.dataset.homeRevealing !== 'waiting') continue;
-      const bounds = anchor.getBoundingClientRect();
+      const { element, line } = entry.getTrigger?.() ?? { element: anchor, line: entryLine };
+      const bounds = element.getBoundingClientRect();
       // Use the layout position even when the block itself starts 30 px lower.
-      const top = bounds.top - (layers.includes(anchor) ? 30 : 0);
-      if (bounds.height && (top <= viewport * entryLine || (atBottom && top < viewport))) {
+      const waitingLayer = element.matches('.home-motion-layer[data-home-revealing="waiting"]');
+      const top = bounds.top - (waitingLayer ? 30 : 0);
+      if (bounds.height && (top <= viewport * line || (atBottom && top < viewport))) {
         started.push(anchor);
       }
     }
@@ -91,7 +94,15 @@
     const intro = about.querySelector('.studio-intro__inner');
     const portraits = intro.querySelector('.studio-intro__portraits');
     const bio = intro.querySelector('.studio-intro__text');
-    register(intro, [portraits, bio], [...bio.querySelectorAll('h2, li, p')]);
+    const singleColumn = window.matchMedia('(orientation: portrait), (max-width: 768px)');
+    const biography = { element: bio, line: .68 };
+    register(portraits, [portraits], [], {
+      getTrigger: () => singleColumn.matches ? { element: portraits, line: entryLine } : biography,
+    });
+    register(bio, [bio], [...bio.querySelectorAll('h2, li, p')], {
+      inReadingOrder: true,
+      getTrigger: () => biography,
+    });
 
     const pointer = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
     const resetPortraits = () => {

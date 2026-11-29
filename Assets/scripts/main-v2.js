@@ -852,7 +852,7 @@
           description: 'Михаил Левыкин — дизайнер из Екатеринбурга. Дизайн сайтов от 23 000 ₽, брендинг от 25 000 ₽, интерфейсы и боты. Посмотрите кейсы и оставьте заявку.',
         },
         hero: {
-          slogan: 'Дизайн сайтов и&nbsp;брендинг<br/>Екатеринбург и&nbsp;онлайн',
+          slogan: 'Делаем красиво<br/>Некрасиво&nbsp;— не&nbsp;делаем',
           titles: ['Лимо', 'Chess Sphere', 'Front', 'Три семёрки', 'Оксана и Костя', 'Лютик', 'Азим Чарыев'],
           descs: [
             'Сайт и визуальная система для спешелти-кофейни в Екатеринбурге',
@@ -1012,7 +1012,7 @@
           description: 'Website design, branding, app interfaces and bots by Mikhail Levykin, a designer based in Yekaterinburg. Explore selected work and discuss your project.',
         },
         hero: {
-          slogan: 'Website design and branding<br/>Yekaterinburg and online',
+          slogan: 'We make it beautiful<br/>Ugly&nbsp;— not&nbsp;our&nbsp;thing',
           titles: ['LIMO', 'Chess Sphere', 'Front', 'Three Sevens', 'Oksana and Kostya', 'Lyutik', 'Azim Charyev'],
           descs: [
             'A website and visual system for a specialty coffee shop in Yekaterinburg',
