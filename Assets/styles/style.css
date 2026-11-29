@@ -3740,7 +3740,7 @@ body[data-lang="en"] .footer__meta-disclaimer {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 40px;
+    gap: 24px;
     width: 100%;
     height: auto;
     min-height: 0;
@@ -3758,8 +3758,8 @@ body[data-lang="en"] .footer__meta-disclaimer {
     position: relative;
     top: auto;
     width: 100%;
-    height: calc(592px * var(--portrait-scale));
-    min-height: calc(592px * var(--portrait-scale));
+    height: auto;
+    min-height: 0;
     max-width: 100%;
     margin: 0;
     padding: 0;
