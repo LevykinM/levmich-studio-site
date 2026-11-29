@@ -117,6 +117,19 @@
     const intro = about.querySelector('.studio-intro__inner');
     const portraits = intro.querySelector('.studio-intro__portraits');
     const bio = intro.querySelector('.studio-intro__text');
+    const portrait = portraits.querySelector('.studio-intro__portrait');
+
+    // A lazy image can finish decoding after its collage has already appeared.
+    portrait.dataset.portraitLoading = '';
+    const revealPortrait = () => { delete portrait.dataset.portraitLoading; };
+    const decodePortrait = () => { portrait.decode().then(revealPortrait, revealPortrait); };
+    if (portrait.complete) {
+      decodePortrait();
+    } else {
+      portrait.addEventListener('load', decodePortrait, { once: true });
+      portrait.addEventListener('error', revealPortrait, { once: true });
+    }
+
     const singleColumn = window.matchMedia('(orientation: portrait), (max-width: 768px)');
     const biography = { element: bio, line: .68 };
     register(portraits, [portraits], [], {
