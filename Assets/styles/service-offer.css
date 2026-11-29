@@ -120,6 +120,7 @@
 }
 .estimate-field { display: block; width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid transparent; border-radius: 20px; background: var(--surface-fill); color: #fff; font: 500 16px/1.2 Onest, sans-serif; }
 .estimate-field:focus { border-color: #fff; outline: none; }
+input.estimate-field:focus { border-color: transparent; background-color: rgb(255 255 255 / 14%); }
 :is(select.estimate-field, .estimate-select__trigger) {
   appearance: none;
   padding-inline-end: 48px;
