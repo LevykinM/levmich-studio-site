@@ -115,11 +115,14 @@
   function standardCalculator(service) {
     const selects = service.options.map(([title, options]) => {
       const label = document.createElement('label');
+      const control = document.createElement('span');
       const select = document.createElement('select');
       label.textContent = title;
+      control.className = 'estimate-select';
       select.className = 'estimate-field';
       select.replaceChildren(...options.map(([label], index) => new Option(label, index)));
-      label.append(select);
+      control.append(select);
+      label.append(control);
       fields.append(label);
       return select;
     });
