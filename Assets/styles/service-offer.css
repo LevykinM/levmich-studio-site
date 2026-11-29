@@ -110,13 +110,10 @@
 .estimate-options input:checked + span { background: var(--accent); color: #000; }
 .estimate-options input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .offer-related__link { transition: transform .34s cubic-bezier(.2, .8, .2, 1); }
-  .offer-related__link:hover { transform: scale(1.02); }
   .estimate-options label > span {
     transition: background-color .28s var(--ease-soft), color .28s var(--ease-soft),
-      transform .34s cubic-bezier(.2, .8, .2, 1);
+      var(--button-hover-transition);
   }
-  .estimate-options label:hover > span { transform: scale(1.02); }
 }
 .estimate-field { display: block; width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid transparent; border-radius: 20px; background: var(--surface-fill); color: #fff; font: 500 16px/1.2 Onest, sans-serif; }
 .estimate-field:focus { border-color: #fff; outline: none; }
@@ -218,9 +215,8 @@ input.estimate-field:focus { border-color: transparent; background-color: rgb(25
 .estimate-select__option[aria-selected='true']::after {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5.5 12.6 4.1 4.1 8.9-9.3' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.estimate-select__option:hover,
 .estimate-select__list:not(:hover) .estimate-select__option.is-active { background: var(--surface-fill); }
-.estimate-select__option:active { scale: .97; background: rgb(255 255 255 / 16%); }
+.estimate-select__option:active { scale: .97; }
 @media (prefers-reduced-motion: no-preference) {
   .estimate-select::after { transition: transform .25s var(--ease-soft); }
   .estimate-select__popup { transition: visibility 0s .23s; }
@@ -232,7 +228,7 @@ input.estimate-field:focus { border-color: transparent; background-color: rgb(25
     transition: transform .26s cubic-bezier(.2, .8, .2, 1), opacity .22s var(--ease-soft);
   }
   .estimate-select__option {
-    transition: opacity .12s, transform .12s, background-color .18s var(--ease-soft), scale .18s var(--ease-soft);
+    transition: opacity .12s, transform .12s, background-color .18s var(--ease-soft), var(--button-hover-transition);
   }
   .estimate-select[data-open] .estimate-select__option {
     transition-delay: .26s, .26s, 0s, 0s;

@@ -295,15 +295,6 @@ html.brief-complete {
   height: 45px;
 }
 
-@media (hover: none) {
-  .brief__success .brief__success-back:hover:not(:focus-visible) {
-    background: var(--accent);
-    color: #020202;
-    transform: none;
-  }
-
-}
-
 .brief-page .footer {
   margin-top: 100px;
 }
@@ -362,21 +353,12 @@ html.brief-complete {
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .brief__button:not(:disabled):hover {
-    background: var(--accent-hot);
-  }
-}
-
-.brief__button:not(:disabled):active {
-  background: var(--accent-deep);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .brief__choice > span,
   .brief__button {
     transition: color .28s var(--ease-soft), border-color .28s var(--ease-soft),
-      background-color .28s var(--ease-soft), transform .34s cubic-bezier(.2, .8, .2, 1);
+      background-color .28s var(--ease-soft), transform .34s cubic-bezier(.2, .8, .2, 1),
+      var(--button-hover-transition);
   }
 
   .brief__choice img {
@@ -385,13 +367,6 @@ html.brief-complete {
 
   .brief__field :is(input, textarea) {
     transition: border-color .23s var(--ease-soft), background-color .23s var(--ease-soft);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .brief__choice:hover > span,
-    .brief__button:not(:disabled):hover {
-      transform: scale(1.02);
-    }
   }
 
   .brief__channels .brief__choice:active > span,

@@ -138,21 +138,8 @@
     const selector = [
       '.dock__pill',
       '.dock__menu',
-      '.dock__menu-btn',
-      '.dock__lang-btn',
-      '.dock__magnet',
-      '.dock__behance-button',
-      '.dock__info-progress',
-      '.dock__menu-list a',
-      '.dock__menu-socials a',
-      '.footer__button',
-      '.footer__nav-item',
-      '.footer__info-card',
-      '.footer__socials a',
-      '.service__cta',
       '.info-side__list',
       '.info-complete',
-      '.info-mobile-status',
     ].join(',');
 
     $$(selector).forEach(el => {

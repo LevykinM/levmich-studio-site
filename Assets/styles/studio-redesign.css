@@ -13,7 +13,6 @@ body[data-page-version="v3"] .portfolio { background-color: var(--bg); }
 body[data-page-version="v3"] .portfolio { font-family: Onest, sans-serif; }
 
 :is(body[data-page-version="v3"], .offer-page) .footer__info-card { background: var(--surface-fill); }
-:is(body[data-page-version="v3"], .offer-page) .footer__info-card:hover { background: rgb(255 255 255 / 12%); }
 
 .studio-intro {
   padding-block: 140px 40px;
@@ -175,14 +174,11 @@ body[data-page-version="v3"] .portfolio__title {
   color: #020202;
   font: 500 16px/1.25 Onest, sans-serif;
   text-align: center;
-  transition: background-color .22s var(--ease-soft), color .22s var(--ease-soft);
 }
 
-.studio-button:hover { background: #e4e4e4; }
 .studio-button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 .studio-button--secondary { padding-inline: 30px; background: rgb(255 255 255 / 20%); color: #fff; }
-.studio-button--secondary:hover { background: rgb(255 255 255 / 31%); }
 
 .home-service--contact { background: transparent; }
 .home-service--contact .home-service__description { color: #fff; }
