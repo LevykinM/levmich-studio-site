@@ -188,6 +188,13 @@ input.estimate-field:focus { border-color: transparent; background-color: rgb(25
   transform: scale(.28, .18);
   opacity: 0;
 }
+@supports (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px)) {
+  .estimate-select__list {
+    background: rgb(68 68 68 / 72%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
 .estimate-select[data-open] .estimate-select__list { transform: scale(1); opacity: 1; }
 .estimate-select__option {
   display: grid;
