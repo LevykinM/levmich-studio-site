@@ -59,7 +59,7 @@
         return;
       }
       // Allow the page to appear if a resource outside the first view is slow.
-      const timeout = window.setTimeout(finish, 700);
+      const timeout = window.setTimeout(finish, 2000);
       function finish() {
         window.removeEventListener('load', finish);
         window.clearTimeout(timeout);
