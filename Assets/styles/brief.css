@@ -290,10 +290,9 @@ html.brief-complete {
   font-size: clamp(24px, 1.81vw, 34px);
 }
 
-.brief__success-back img {
+.brief__success-back svg {
   width: 22px;
   height: 45px;
-  filter: brightness(0);
 }
 
 @media (hover: none) {
@@ -357,7 +356,7 @@ html.brief-complete {
     border-radius: 32px;
   }
 
-  .brief__success-back img {
+  .brief__success-back svg {
     width: 18px;
     height: 36px;
   }

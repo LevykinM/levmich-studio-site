@@ -2308,7 +2308,6 @@ body[data-lang="en"] .footer__meta-disclaimer {
   justify-content: center;
   line-height: 1;
 }
-.dock__lang-arrow,
 .dock__lang-target {
   max-width: 0;
   opacity: 0;
@@ -2323,6 +2322,7 @@ body[data-lang="en"] .footer__meta-disclaimer {
   width: 10px;
   height: 10px;
   flex: 0 0 10px;
+  margin-inline-start: 6px;
 }
 .dock__lang-arrow svg {
   display: block;
@@ -2339,10 +2339,10 @@ body[data-lang="en"] .footer__meta-disclaimer {
     background: var(--accent);
     color: var(--on-accent);
   }
-  .dock__lang-btn:hover .dock__lang-arrow,
-  .dock__lang-btn:hover .dock__lang-target,
-  .dock__lang-btn:focus-visible .dock__lang-arrow,
-  .dock__lang-btn:focus-visible .dock__lang-target {
+  .dock__lang-btn:is(:hover, :focus-visible) .dock__lang-arrow {
+    margin-inline-start: 0;
+  }
+  .dock__lang-btn:is(:hover, :focus-visible) .dock__lang-target {
     max-width: 24px;
     opacity: 1;
     transform: translateX(0);
@@ -2618,7 +2618,7 @@ body[data-lang="en"] .footer__meta-disclaimer {
     width: clamp(74px, 25vw, 95px);
     height: 40px;
   }
-  .dock--case .dock__back {
+  :is(.dock--case, .dock--info) .dock__back {
     width: clamp(58px, 18vw, 76px);
     height: 40px;
   }
@@ -4036,7 +4036,6 @@ body[data-lang="en"] .footer__meta-disclaimer {
     height: 42px;
     padding: 0 20px;
   }
-  .dock__lang-arrow,
   .dock__lang-target {
     display: none;
   }
@@ -4350,6 +4349,7 @@ body.case--azim    { --case-accent: #00B9B3; }
   height: 24px;
   display: block;
 }
+.dock__back path { stroke: currentColor; }
 
 /* ----- Анимации появления (управляются case-animations.js) -----
    Базовое состояние — невидимо/смещено. JS снимает класс .is-in (через
