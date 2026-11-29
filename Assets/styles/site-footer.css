@@ -1,5 +1,5 @@
 .footer.footer--studio {
-  background: #0a0a0a;
+  background: var(--bg);
   border-bottom: 5px solid #3b3b3b;
 }
 
