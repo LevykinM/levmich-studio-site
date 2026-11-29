@@ -2136,9 +2136,12 @@
           ease: 'power3.out',
         });
       }
+      // The cards share a baseline. Keep the entrance inside the Hero clip.
+      const cardBottom = SLOTS[0].y + SLOTS[0].h;
+      const entranceOffset = Math.min(60, Math.max(0, Math.floor(heroEl.clientHeight - cardBottom)));
       gsap.from(cards, {
         opacity: 0,
-        y: 60,
+        y: entranceOffset,
         duration: 1.3,
         delay: 0.15,
         stagger: 0.12,
