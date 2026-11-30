@@ -7051,23 +7051,36 @@ body.case-page .case-component__desc {
   :is(
     .cta, .hero__info-btn, .service__cta, .studio-button, .offer-related__link,
     .not-found__return, .not-found__menu-link, .footer__button, .footer__nav-item,
-    .footer__info-card, .footer__socials a, .dock__menu-btn, .dock__lang-btn,
-    .dock__back, .dock__menu-list a, .dock__menu-socials a, .info-complete__button,
+    .footer__info-card, .dock__menu-btn, .dock__lang-btn,
+    .dock__back, .dock__menu-list a, .info-complete__button,
     .estimate-select__trigger
-  ),
-  #dock:not(.dock--case) .dock__menu-socials a {
+  ) {
     transition: var(--button-hover-transition);
   }
 
   :where(
     .cta, .hero__info-btn, .service__cta, .studio-button, .offer-related__link,
     .not-found__return, .not-found__menu-link, .footer__button, .footer__nav-item,
-    .footer__info-card, .footer__socials a, .dock__menu-btn, .dock__lang-btn,
+    .footer__info-card, .dock__menu-btn, .dock__lang-btn,
     .dock__back, .dock__magnet, .dock__behance-button, .dock__info-progress,
-    .dock__menu-list a, .dock__menu-socials a, .info-complete__button,
+    .dock__menu-list a, .info-complete__button,
     .estimate-select__trigger, .estimate-select__option, .brief__button:not(:disabled)
   ):hover,
   :where(.brief__choice, .estimate-options label):hover > span {
     scale: 1.02;
+  }
+
+  :is(.footer__socials, .dock__menu-socials) a:is(:hover, :focus-visible) {
+    transform: translateY(-1px) scale(1.04);
+  }
+
+  :is(.footer__socials, .dock__menu-socials) a:is(:hover, :focus-visible) img {
+    opacity: 1;
+    transform: rotate(15deg) scale(1.04);
+  }
+
+  #dock:not(.dock--case) .dock__menu-socials a:is(:hover, :focus-visible) {
+    opacity: .82;
+    transform: translateY(-2px);
   }
 }
