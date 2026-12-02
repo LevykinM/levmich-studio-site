@@ -1,0 +1,22 @@
+[Unit]
+Description=Levmich Yandex Forms notifications
+After=network.target
+
+[Service]
+User=botuser
+WorkingDirectory=/opt/levmich-form-notifications
+EnvironmentFile=/home/botuser/levmich_studio_bot/.env
+EnvironmentFile=/etc/levmich-form-notifications.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+StateDirectory=levmich-form-notifications
+StateDirectoryMode=0700
+ExecStart=/home/botuser/levmich_studio_bot/.venv/bin/python /opt/levmich-form-notifications/app.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
