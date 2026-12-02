@@ -162,6 +162,7 @@
     const payload = {
       service: form.elements.service.value || 'other',
       contact: contact.value.trim(),
+      channel: channels.value,
       details: details.value.trim(),
       website: form.elements.website_url.value,
     };

@@ -1060,14 +1060,14 @@
             ["2. Data processed", [
               "The brief includes the selected service, your contact for a reply (phone number, email, VK profile or Telegram handle), and the project description if provided. The description may include options and a preliminary estimate from the calculator.",
               "To agree and deliver a project, the Contractor may process the Client’s name or business name, correspondence, supplied materials, payment information, and details needed for agreements and receipts. The brief asks for contact and project details. Do not enter card details or passwords in the brief.",
-              "Visiting the website or contacting its server may involve processing technical request data, including an IP address and browser details. To prevent duplicate brief deliveries, the server records a technical request identifier and processing time.",
+              "Visiting the website or contacting its server may involve processing technical request data, including an IP address and browser details. To prevent duplicate Telegram notifications, the notification server records the Yandex Forms answer number and delivery time.",
             ]],
             ["3. Purposes and legal bases", [
               "Brief data is used to reply, discuss the project and prepare an estimate at the user’s request. After an order is placed, data is used to perform the contract, communicate about the project, handle payments, issue receipts and respond to inquiries. The legal bases are steps to enter into a contract at the user’s request, performing the contract and meeting legal obligations.",
               "Technical information is used to operate the website, protect the form from misuse and handle likes. When a separate purpose requires consent, the Contractor requests it separately and specifies the purpose.",
             ]],
             ["4. Brief delivery and external services", [
-              "The brief is sent over HTTPS to the form server and forwarded to the Contractor’s work chat in Telegram. The message includes the selected service, contact details and project description. Further correspondence takes place through the chosen or agreed channel.",
+              "The brief is sent over HTTPS to a Yandex Cloud handler and saved in Yandex Forms. The selected service, contact details and project description are processed and stored in Yandex infrastructure in Russia. The Contractor receives a Telegram notification containing the answer number and a link to the Yandex Forms dashboard. Contact details and the project description are excluded from this notification. Further correspondence takes place through the chosen or agreed channel.",
               "GitHub Pages, which hosts this website, and other external services process technical information needed for their functions. Agreed project services, such as Figma, hosting or a bot platform, may receive data necessary to perform the order. Banks and the Federal Tax Service may process information needed for payments, receipts and legal obligations.",
               "External services apply their own terms and data policies. Questions about transfers to a particular service, including transfers outside Russia, may be sent to the controller at the email address below.",
             ]],
@@ -1076,7 +1076,7 @@
               "The controller limits access to inquiries and project materials to those who need it to process the inquiry, provide the service or perform a legal obligation.",
             ]],
             ["6. Browser storage and case likes", [
-              "The website uses browser local and session storage for language preferences, navigation and case reactions. When likes are used, a technical browser identifier and reaction data are sent to the like counter. You can clear browser data in your browser settings.",
+              "The website uses browser local and session storage for language preferences, navigation and case reactions. When likes are used, a technical browser identifier and reaction data are sent to the like counter on a server in Germany. You can clear browser data in your browser settings.",
             ]],
             ["7. Your rights and contact", [
               "You may request information about processing, ask for correction, restriction or deletion where the law provides for it, and withdraw consent where processing relies on it. Send requests to levmichstudio@gmail.com. The controller responds within statutory time limits.",
