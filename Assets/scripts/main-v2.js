@@ -176,17 +176,10 @@
 
   function initCaseLikes() {
     const config = {
-      url: 'https://gacdatugndetlxndhvmw.supabase.co',
-      key: 'sb_publishable_nhxed07wBJ_QvIQnnlrMZA_K2fvsgjB',
-      proxyUrls: [
-        'https://functions.yandexcloud.net/d4eig0m88v1fmtmml06q',
-        'https://levmich-case-likes.michailinlevyk.workers.dev/case-likes',
-      ],
+      endpoint: 'https://93-123-84-71.sslip.io/case-likes',
       slugs: ['limo', 'chess', 'three', 'wedding', 'front', 'lyutik', 'azim'],
-      toggleRpc: 'toggle_case_like',
-      likeRpc: 'like_case',
       visitorKey: 'levmich-case-like-visitor:v1',
-      likedKey: 'levmich-case-liked:v1',
+      likedKey: 'levmich-case-liked:v2',
       countsCacheKey: 'levmich-case-like-counts:v1',
     };
     const labels = {
@@ -249,7 +242,9 @@
       } catch (_) {}
     }
 
+    let sessionVisitorId;
     function visitorId() {
+      if (sessionVisitorId) return sessionVisitorId;
       try {
         const existing = localStorage.getItem(config.visitorKey);
         if (existing) return existing;
@@ -259,7 +254,8 @@
         localStorage.setItem(config.visitorKey, next);
         return next;
       } catch (_) {
-        return `session-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+        sessionVisitorId = `session-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+        return sessionVisitorId;
       }
     }
 
@@ -307,17 +303,6 @@
       window.setTimeout(() => control.classList.remove('is-liked-bounce'), 460);
     }
 
-    function proxyUrls() {
-      return config.proxyUrls.map(url => url.replace(/\/$/, ''));
-    }
-
-    function normalizeRows(payload) {
-      if (Array.isArray(payload)) return payload;
-      if (Array.isArray(payload?.rows)) return payload.rows;
-      if (Array.isArray(payload?.items)) return payload.items;
-      return [];
-    }
-
     async function fetchJsonWithTimeout(url, options = {}, timeout = 4500) {
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), timeout);
@@ -332,67 +317,12 @@
       }
     }
 
-    async function callProxyLike(slug, visitorHash) {
-      let lastError;
-      for (const url of proxyUrls()) {
-        try {
-          return await fetchJsonWithTimeout(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              case_slug: slug,
-              visitor_hash: visitorHash,
-            }),
-          }, 5000);
-        } catch (error) {
-          lastError = error;
-        }
-      }
-      throw lastError || new Error('Case likes proxy failed');
-    }
-
-    async function callProxyCounts() {
-      let lastError;
-      for (const url of proxyUrls()) {
-        try {
-          return await fetchJsonWithTimeout(url, {}, 4500);
-        } catch (error) {
-          lastError = error;
-        }
-      }
-      throw lastError || new Error('Case likes counts proxy failed');
-    }
-
-    async function callCaseLikeRpc(rpcName, slug, visitorHash) {
-      const response = await fetch(`${config.url}/rest/v1/rpc/${rpcName}`, {
+    async function setCaseLike(slug, visitorHash, liked) {
+      return fetchJsonWithTimeout(config.endpoint, {
         method: 'POST',
-        headers: {
-          apikey: config.key,
-          Authorization: `Bearer ${config.key}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          p_case_slug: slug,
-          p_visitor_hash: visitorHash,
-        }),
-      });
-      const responseText = await response.text();
-      const result = responseText ? JSON.parse(responseText) : null;
-      if (!response.ok) throw new Error(`Supabase ${rpcName} failed: ${response.status} ${responseText}`);
-      return Array.isArray(result) ? result[0] : result;
-    }
-
-    async function toggleCaseLike(slug, visitorHash, wasLiked) {
-      try {
-        return await callProxyLike(slug, visitorHash);
-      } catch (_) {
-      }
-      try {
-        return await callCaseLikeRpc(config.toggleRpc, slug, visitorHash);
-      } catch (error) {
-        if (wasLiked) throw error;
-        return callCaseLikeRpc(config.likeRpc, slug, visitorHash);
-      }
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ case_slug: slug, visitor_hash: visitorHash, liked }),
+      }, 8000);
     }
 
     function applyLikedState(slug, liked, count) {
@@ -463,7 +393,7 @@
         while (queue.actions.length) {
           const action = queue.actions.shift();
           try {
-            const row = await toggleCaseLike(slug, action.visitorHash, action.wasLiked);
+            const row = await setCaseLike(slug, action.visitorHash, action.nextLiked);
             reconcileLikeAction(action, row);
           } catch (error) {
             queue.actions.length = 0;
@@ -551,50 +481,55 @@
       registerControl(button, slug);
     }
 
+    let refreshing = false;
     async function loadCounts() {
-      if (!controlsBySlug.size) return;
-      const cachedCounts = readCachedCounts();
-      config.slugs.forEach(slug => {
-        const value = Number(cachedCounts[slug]);
-        if (Number.isFinite(value)) countsBySlug.set(slug, Math.max(0, value));
-      });
-      config.slugs.forEach(updateSlug);
-
+      if (!controlsBySlug.size || refreshing) return;
+      refreshing = true;
+      // Ignore a stale read when the visitor clicks while it is in flight.
+      const actionsAtStart = new Map(latestActionBySlug);
       try {
-        const payload = await callProxyCounts();
-        normalizeRows(payload).forEach(row => {
-          if (config.slugs.includes(row.case_slug)) {
-            countsBySlug.set(row.case_slug, Number(row.likes_count) || 0);
-          }
+        const rows = await fetchJsonWithTimeout(
+          `${config.endpoint}?visitor_hash=${encodeURIComponent(visitorId())}`,
+          { cache: 'no-store' }, 8000,
+        );
+        if (!Array.isArray(rows)) throw new Error('Invalid case reactions response');
+        const liked = readLiked();
+        rows.forEach(row => {
+          const slug = row.case_slug;
+          if (!config.slugs.includes(slug) || likeQueue(slug).syncing ||
+              actionsAtStart.get(slug) !== latestActionBySlug.get(slug)) return;
+          const count = Number(row.likes_count);
+          if (!Number.isFinite(count) || count < 0) return;
+          countsBySlug.set(slug, count);
+          if (row.did_like === true) liked.add(slug);
+          if (row.did_like === false) liked.delete(slug);
         });
+        writeLiked(liked);
         writeCachedCounts();
         config.slugs.forEach(updateSlug);
-      } catch (_) {
-        try {
-          const response = await fetch(`${config.url}/rest/v1/case_likes?select=case_slug,likes_count`, {
-            headers: {
-              apikey: config.key,
-              Authorization: `Bearer ${config.key}`,
-            },
-          });
-          if (!response.ok) throw new Error(`Supabase counts failed: ${response.status}`);
-          const rows = await response.json();
-          rows.forEach(row => {
-            if (config.slugs.includes(row.case_slug)) {
-              countsBySlug.set(row.case_slug, Number(row.likes_count) || 0);
-            }
-          });
-          writeCachedCounts();
-          config.slugs.forEach(updateSlug);
-        } catch (fallbackError) {
-          console.warn(fallbackError);
-        }
+      } catch (error) {
+        console.warn('Case reactions could not be refreshed', error);
+      } finally {
+        refreshing = false;
       }
     }
 
+    const cachedCounts = readCachedCounts();
+    config.slugs.forEach(slug => {
+      const count = Number(cachedCounts[slug]);
+      if (Number.isFinite(count)) countsBySlug.set(slug, Math.max(0, count));
+    });
     createPortfolioButtons();
     connectCasePageButton();
     loadCounts();
+    window.addEventListener('focus', loadCounts);
+    window.addEventListener('online', loadCounts);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) loadCounts();
+    });
+    window.setInterval(() => {
+      if (!document.hidden) loadCounts();
+    }, 20000);
   }
 
   function initTypographyPolish() {
