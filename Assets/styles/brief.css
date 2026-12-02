@@ -192,6 +192,25 @@
   color: #ff8092;
 }
 
+.brief__consent {
+  margin: 10px 0 0;
+  padding-inline: 16px;
+  color: var(--body-copy-color);
+  font-size: 12px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.brief__consent a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.brief__consent a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 .brief__status {
   margin-top: -10px;
 }

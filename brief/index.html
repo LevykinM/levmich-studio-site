@@ -8,9 +8,9 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/Assets/styles/style.css?v=186" />
-  <link rel="stylesheet" href="/Assets/styles/brief.css?v=10" />
+  <link rel="stylesheet" href="/Assets/styles/brief.css?v=11" />
   <link rel="stylesheet" href="/Assets/styles/home-motion.css?v=7" />
-  <script src="/Assets/scripts/brief.js?v=4" defer></script>
+  <script src="/Assets/scripts/brief.js?v=5" defer></script>
   <script src="/Assets/scripts/home-motion.js?v=13" defer></script>
   <link rel="stylesheet" href="/Assets/styles/page-transition.css?v=4" />
   <script src="/Assets/scripts/page-transition.js?v=4"></script>
@@ -60,10 +60,11 @@
             <span class="brief__count" data-details-count aria-hidden="true">0/700</span>
           </div>
           <p class="brief__sr-only" id="details-hint" data-copy="optional">Необязательное поле</p>
+          <p class="brief__consent" id="brief-consent"><span data-copy="consentStart">Нажимая «Отправить», вы принимаете </span><a href="/ru/info/#doc-terms" data-info target="_blank" rel="noopener" data-copy="consentTerms">пользовательское соглашение</a><span data-copy="consentPrivacyPrefix"> и подтверждаете ознакомление с </span><a href="/ru/info/#doc-privacy" data-info target="_blank" rel="noopener" data-copy="consentPrivacy">политикой конфиденциальности</a><span data-copy="consentOfferPrefix">. Условия работы описаны в </span><a href="/ru/info/#doc-oferta" data-info target="_blank" rel="noopener" data-copy="consentOffer">договоре оферты</a>.</p>
         </div>
 
         <label class="brief__trap" hidden>Website <input name="website_url" type="text" tabindex="-1" autocomplete="off" /></label>
-        <button class="brief__button" type="submit" data-copy="send" disabled>Отправить</button>
+        <button class="brief__button" type="submit" data-copy="send" aria-describedby="brief-consent" disabled>Отправить</button>
         <p class="brief__hint brief__error brief__status" role="alert" hidden></p>
         <noscript><p class="brief__hint">Для отправки заявки включите JavaScript.</p></noscript>
       </form>
