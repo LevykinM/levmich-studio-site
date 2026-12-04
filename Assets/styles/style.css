@@ -6912,7 +6912,7 @@ body.case-page .case-component__desc {
 
 #dock .dock__menu-list a {
   background: rgba(255, 255, 255, .10) !important;
-  border-color: rgba(255, 255, 255, .24) !important;
+  border-color: transparent !important;
   box-shadow: none !important;
   backdrop-filter: blur(24px) !important;
   -webkit-backdrop-filter: blur(24px) !important;
