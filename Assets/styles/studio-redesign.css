@@ -222,6 +222,17 @@ body[data-page-version="v3"] .portfolio-case :is(.portfolio-case__tags, .portfol
 
 @media (orientation: landscape) and (min-width: 769px) {
   body[data-page-version="v3"] .footer__media { width: min(257px, 23vw); }
+
+  body[data-page-version="v3"] .portfolio-case__media {
+    transition:
+      border-radius .62s cubic-bezier(.2, .8, .2, 1),
+      border-color .35s var(--ease-soft),
+      box-shadow .4s var(--ease-soft);
+  }
+
+  body[data-page-version="v3"] .portfolio-case:is(:hover, :focus-within) .portfolio-case__media {
+    box-shadow: 0 -12px 28px rgb(0 0 0 / 85%);
+  }
 }
 
 @media (orientation: landscape) {
