@@ -227,11 +227,11 @@ body[data-page-version="v3"] .portfolio-case :is(.portfolio-case__tags, .portfol
     transition:
       border-radius .62s cubic-bezier(.2, .8, .2, 1),
       border-color .35s var(--ease-soft),
-      box-shadow .4s var(--ease-soft);
+      filter .4s var(--ease-soft);
   }
 
   body[data-page-version="v3"] .portfolio-case:is(:hover, :focus-within) .portfolio-case__media {
-    box-shadow: 0 -12px 28px rgb(0 0 0 / 85%);
+    filter: drop-shadow(0 -12px 14px rgb(0 0 0 / 85%));
   }
 }
 
