@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="Assets/styles/style.css?v=188" />
   <link rel="stylesheet" href="/Assets/styles/page-transition.css?v=4" />
   <script src="/Assets/scripts/page-transition.js?v=4"></script>
-  <link rel="stylesheet" href="/Assets/styles/site-footer.css?v=8" />
-  <script src="/Assets/scripts/cookie-consent.js?v=7" defer></script>
+  <link rel="stylesheet" href="/Assets/styles/site-footer.css?v=9" />
+  <script src="/Assets/scripts/cookie-consent.js?v=8" defer></script>
 </head>
 <body class="case-page case--front" data-case-id="caseFront">
   <main class="case-layout">
@@ -135,7 +135,7 @@
   </footer>
 
   <!-- DOCK — case-вариант -->
-  <div class="dock dock--case" id="dock" data-state="rest">
+  <div class="dock dock--case" id="dock" role="region" aria-label="Menu" data-state="rest">
     <div class="dock__pill">
       <button class="dock__menu-btn" id="dock-menu-btn" aria-label="Меню" aria-expanded="false" type="button">
         <span class="burger"><span></span><span></span></span>
@@ -157,7 +157,7 @@
         <span class="dock__lang-arrow" aria-hidden="true"></span>
         <span class="dock__lang-target">En</span>
       </button>
-      <nav class="dock__menu" id="dock-menu" aria-hidden="true">
+      <nav class="dock__menu" id="dock-menu" aria-hidden="true" inert>
         <div class="dock__menu-left">
           <h3 class="dock__menu-title">Меню</h3>
           <ul class="dock__menu-list">
@@ -187,7 +187,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="Assets/scripts/main-v2.js?v=129" defer></script>
+  <script src="Assets/scripts/main-v2.js?v=130" defer></script>
   <script src="Assets/scripts/case-animations.js?v=9" defer></script>
 
 </body>

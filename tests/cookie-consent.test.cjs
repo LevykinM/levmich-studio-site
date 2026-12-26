@@ -64,6 +64,8 @@ async function fixture(t, { counter = true, width = 1280, height = 800, reducedM
     'for (const args of pending) window.ym(...args);',
     'document.cookie = "_ym_uid=fixture; Path=/";',
     'localStorage.setItem("_ym123456789_lsid", "fixture");',
+    'localStorage.setItem("_ym123456789:0_reqNum", "fixture");',
+    'localStorage.setItem("_ym_synced", "fixture");',
   ].join('\n');
 
   await context.addInitScript(() => { window.__metricaCalls = []; });
@@ -244,6 +246,8 @@ test('acceptance gives one counter and one service goal, persists across languag
   await page.locator('iframe[src*="metrika-frame"]').waitFor({ state: 'detached' });
   assert.equal(await settings(page).getAttribute('aria-checked'), 'false');
   assert.equal(await tab.evaluate(() => localStorage.getItem('_ym123456789_lsid')), null);
+  assert.equal(await tab.evaluate(() => localStorage.getItem('_ym123456789:0_reqNum')), null);
+  assert.equal(await tab.evaluate(() => localStorage.getItem('_ym_synced')), null);
   assert.equal(await tab.evaluate(() => localStorage.getItem('levmich-language')), 'en');
   assert.equal(await tab.evaluate(() => sessionStorage.getItem('levmich-scroll-target')), 'hero');
   const cookies = await context.cookies();
@@ -370,7 +374,7 @@ test('all pages with a site footer show consent and settings on desktop and mobi
     const html = await readFile(join(root, file), 'utf8');
     if (!html.includes('class="footer footer--studio"')) continue;
     assert.equal(html.match(/<script[^>]+\/Assets\/scripts\/cookie-consent\.js\?v=\d+" defer>/g)?.length, 1, file);
-    assert.match(html, /\/Assets\/styles\/site-footer\.css\?v=8"/, file);
+    assert.match(html, /\/Assets\/styles\/site-footer\.css\?v=9"/, file);
     assert.doesNotMatch(html, /mc\.yandex\.ru|googletagmanager\.com/, file);
     paths.push('/' + file.replace(/(^|\/)index\.html$/, '$1'));
   }
@@ -448,6 +452,18 @@ test('mobile form focus suppresses the floating control and revocation preserves
   assert.equal(await page.locator('input[value="website"]').isChecked(), true);
   assert.equal((await consent(page)).choice, 'rejected');
   assert.equal(requests.length, 1);
+});
+
+test('mobile document progress stays below the cookie choices', async t => {
+  const { page, requests } = await fixture(t, { width: 390, height: 844 });
+  await page.goto(origin + '/ru/info/');
+  await panel(page).waitFor();
+  const notice = await panel(page).boundingBox();
+  const status = await page.locator('#info-mobile-status').boundingBox();
+  assert.ok(notice.y + notice.height <= status.y);
+  await reject(page).click({ timeout: 2000 });
+  assert.equal((await consent(page)).choice, 'rejected');
+  assert.deepEqual(requests, []);
 });
 
 test('the 3D cookie and three crumbs respond separately and release the scene after a choice', async t => {

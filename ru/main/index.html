@@ -1423,8 +1423,8 @@
   <script src="/Assets/scripts/page-transition.js?v=4"></script>
   <link rel="stylesheet" href="/Assets/styles/studio-redesign.css?v=9" />
   <link rel="stylesheet" href="/Assets/styles/home-motion.css?v=7" />
-  <link rel="stylesheet" href="/Assets/styles/site-footer.css?v=8" />
-  <script src="/Assets/scripts/cookie-consent.js?v=7" defer></script>
+  <link rel="stylesheet" href="/Assets/styles/site-footer.css?v=9" />
+  <script src="/Assets/scripts/cookie-consent.js?v=8" defer></script>
 </head>
 <body data-lang="ru" data-page-version="v3">
   <main>
@@ -1692,7 +1692,7 @@
     </div>
   </footer>
 
-  <div class="dock" id="dock" data-state="rest">
+  <div class="dock" id="dock" role="region" aria-label="Menu" data-state="rest">
     <div class="dock__pill">
       <button class="dock__menu-btn" id="dock-menu-btn" aria-label="Меню" aria-expanded="false" type="button">
         <span class="burger"><span></span><span></span></span>
@@ -1704,7 +1704,7 @@
         <span class="dock__lang-target">En</span>
       </button>
 
-      <nav class="dock__menu" id="dock-menu" aria-hidden="true">
+      <nav class="dock__menu" id="dock-menu" aria-hidden="true" inert>
         <div class="dock__menu-left">
           <h3 class="dock__menu-title">Меню</h3>
           <ul class="dock__menu-list">
@@ -1740,7 +1740,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="Assets/scripts/generated-cases.js?v=4" defer></script>
-  <script src="Assets/scripts/main-v2.js?v=129" defer></script>
+  <script src="Assets/scripts/main-v2.js?v=130" defer></script>
   <script src="/Assets/scripts/home-motion.js?v=13" defer></script>
 
   <script>

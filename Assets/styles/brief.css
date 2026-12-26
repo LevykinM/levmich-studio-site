@@ -105,7 +105,7 @@
 
 .brief__choice img { flex: none; }
 .brief__choice--website { --brief-choice: 169 255 10; }
-.brief__choice--vibe { --brief-choice: 255 0 179; }
+.brief__choice--vibe { --brief-choice: 255 100 204; }
 .brief__choice--app { --brief-choice: 255 255 0; }
 .brief__choice--branding { --brief-choice: 255 119 0; }
 .brief__choice--bot { --brief-choice: 87 148 255; }

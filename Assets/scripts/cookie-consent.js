@@ -65,8 +65,8 @@
       }
     } catch { /* Cookies may be unavailable. */ }
     try {
-      for (const suffix of ['lastHit', 'lsid', 'reqNum']) localStorage.removeItem('_ym' + id + '_' + suffix);
-      for (const key of ['_ym_uid', '_ym_retryReqs', '_ym_hide_phones']) localStorage.removeItem(key);
+      for (const suffix of ['lastHit', 'lsid', 'reqNum', '0_reqNum']) localStorage.removeItem('_ym' + id + (suffix === '0_reqNum' ? ':' : '_') + suffix);
+      for (const key of ['_ym_uid', '_ym_retryReqs', '_ym_hide_phones', '_ym_synced']) localStorage.removeItem(key);
     } catch { /* Local storage may be unavailable. */ }
     try {
       for (const key of ['_ym_debugger_state', '_ym_turbo_uid']) sessionStorage.removeItem(key);
@@ -339,8 +339,12 @@
   function positionNotice() {
     if (!dockLanguage) return;
     const rect = dock.getBoundingClientRect();
+    const readingStatus = dock.querySelector('#info-mobile-status');
+    const statusRect = readingStatus?.getBoundingClientRect();
+    const statusTop = statusRect?.height && getComputedStyle(readingStatus).visibility !== 'hidden'
+      ? statusRect.top : rect.top;
     const height = document.documentElement.clientHeight;
-    panel.style.setProperty('--cookie-dock-offset', Math.max(16, height - rect.top + 10) + 'px');
+    panel.style.setProperty('--cookie-dock-offset', Math.max(16, height - Math.min(rect.top, statusTop) + 10) + 'px');
   }
 
   function animateTravel(from, to, timing) {

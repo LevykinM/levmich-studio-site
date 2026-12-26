@@ -1052,7 +1052,7 @@
         {
           id: 'privacy',
           title: "Privacy Policy",
-          subtitle: "Personal data processing on levmich.studio and during projects<br/>Version 2.1. Effective from publication on the website.",
+          subtitle: "Personal data processing on levmich.studio and during projects<br/>Version 2.2. Effective from publication on the website.",
           sections: [
             ["1. Controller and scope", [
               "Personal data is processed by Mikhail Alekseevich Levykin, a self-employed designer in Yekaterinburg operating as Levmich Studio. This policy covers visits to the website, brief submissions and correspondence about inquiries and orders.",
@@ -1068,17 +1068,18 @@
             ]],
             ["4. Brief delivery and external services", [
               "The brief is sent over HTTPS to a Yandex Cloud handler and saved in Yandex Forms. The selected service, contact details and project description are processed and stored in Yandex infrastructure in Russia. The Contractor receives a Telegram notification containing the answer number and a link to the Yandex Forms dashboard. Contact details and the project description are excluded from this notification. Further correspondence takes place through the chosen or agreed channel.",
-              "GitHub Pages, which hosts this website, and other external services process technical information needed for their functions. Agreed project services, such as Figma, hosting or a bot platform, may receive data necessary to perform the order. Banks and the Federal Tax Service may process information needed for payments, receipts and legal obligations.",
+              "The site is hosted on GitHub Pages and loads fonts through Google Fonts and some scripts through jsDelivr. Requests for these resources disclose technical request information, including the IP address and browser details, to the respective services. These requests load the website and operate independently of the Metrica choice. Agreed project services, such as Figma, hosting or a bot platform, may receive data necessary to perform the order. Banks and the Federal Tax Service may process information needed for payments, receipts and legal obligations.",
               "External services apply their own terms and data policies. Questions about transfers to a particular service, including transfers outside Russia, may be sent to the controller at the email address below.",
             ]],
             ["5. Retention and protection", [
-              "Inquiry data is kept while the inquiry is reviewed and discussed. Order data is kept while the parties perform their obligations, and afterwards to the extent needed for legal requirements, accounting and claims. Once the applicable purposes have been fulfilled, the controller stops processing, deletes or anonymizes the data as required.",
+              "Inquiries that do not result in an order are kept for 14 days from receipt and then deleted by the controller. Order data is kept while the parties perform their obligations, and afterwards to the extent needed for legal requirements, accounting and claims. Once the applicable purposes have been fulfilled, the controller stops processing, deletes or anonymizes the data as required.",
               "The controller limits access to inquiries and project materials to those who need it to process the inquiry, provide the service or perform a legal obligation.",
             ]],
             ["6. Browser storage, case likes and analytics", [
-              "The website uses browser local and session storage for language preferences, navigation and case reactions. When likes are used, a technical browser identifier and reaction data are sent to the like counter on a server in Germany. You can clear browser data in your browser settings.",
-              { id: 'analytics-cookies', html: "Yandex Metrica and analytics cookies. If Yandex Metrica is configured on the site, it loads only with your consent. Levmich Studio uses visit and interaction statistics to understand how visitors use the site and improve it. Metrica receives technical information about a visit, including the IP address, browser, device and screen characteristics, the path of the page viewed, and events for opening a service page, starting the brief and successfully submitting it. These events contain no contact details, brief answers or payment data. Metrica may use analytics cookies and identifiers stored in your browser to count visits. See the <a href=\"https://yandex.ru/legal/confidential/ru/\">Yandex Privacy Policy</a> and <a href=\"https://yandex.ru/support/metrica/en/general/cookie-usage\">Metrica’s cookie documentation</a> for details." },
+              "The website uses browser local and session storage for language preferences, navigation and case reactions. When a page with like counters opens, the site creates or reads a technical browser identifier and sends it to the like service on a server in Germany to load the counts and your reactions. Clicking a heart sends that identifier, the selected case and the reaction state to the service. This function operates independently of analytics consent. You can clear browser data in your browser settings.",
+              { id: 'analytics-cookies', html: "Yandex Metrica and analytics cookies. The site uses Yandex Metrica counter 115872080. It loads only with your consent. Levmich Studio uses visit and interaction statistics to understand how visitors use the site and improve it. Metrica receives technical information about a visit, including the IP address, browser, device and screen characteristics, the path of the page viewed, and events for opening a service page, starting the brief and successfully submitting it. These events contain no contact details, brief answers or payment data. Metrica may use analytics cookies and identifiers stored in your browser to count visits. See the <a href=\"https://yandex.ru/legal/confidential/ru/\">Yandex Privacy Policy</a> and <a href=\"https://yandex.ru/support/metrica/en/general/cookie-usage\">Metrica’s cookie documentation</a> for details." },
               "The site stores your analytics choice, the consent version and the date of the change in your browser. You can consent by selecting “Accept” or turning on “Analytics cookies” in the footer’s Info card. Turn that switch off to stop further collection. On pages without the Info card and after submitting the brief, use the “Cookie settings” button. When you withdraw consent, the site clears Metrica data it can access in your browser. Withdrawal does not delete information already sent to Yandex.",
+              "Webvisor, form field recording, click maps, automatic goals, ecommerce and Tag Manager are disabled in Metrica. Page views exclude query parameters and URL fragments. Testing this configuration found _ym_uid and _ym_d cookies lasting up to one year and _ym_isad lasting up to 20 hours. Cookies may vary with the browser and service settings. The site sets no automatic expiry for the levmich_cookie_consent record, which remains until the choice is changed or browser data is cleared. Cookie expiry and Yandex's retention of collected statistics are separate periods.",
             ]],
             ["7. Your rights and contact", [
               "You may request information about processing, ask for correction, restriction or deletion where the law provides for it, and withdraw consent where processing relies on it. Send requests to levmichstudio@gmail.com. The controller responds within statutory time limits.",
@@ -1128,12 +1129,12 @@
         content.innerHTML = infoPageEn.docs.map(doc => `
           <section class="info-doc" id="doc-${doc.id}" data-doc-id="${doc.id}">
             <header class="info-doc__head">
-              <h2 class="info-doc__title">${escapeHtml(doc.title)}</h2>
+              <${doc.id === 'oferta' ? 'h1' : 'h2'} class="info-doc__title">${escapeHtml(doc.title)}</${doc.id === 'oferta' ? 'h1' : 'h2'}>
               <p class="info-doc__subtitle">${doc.subtitle}</p>
             </header>
             ${doc.sections.map(([title, items], sectionIndex) => `
               <section class="info-subsection">
-                <h3 class="info-subsection__title">${escapeHtml(title)}</h3>
+                <${doc.id === 'oferta' ? 'h2' : 'h3'} class="info-subsection__title">${escapeHtml(title)}</${doc.id === 'oferta' ? 'h2' : 'h3'}>
                 <div class="info-subsection__body">
                   ${items.map((item, index) => {
                     const paragraph = typeof item === 'string' ? { html: escapeHtml(item) } : item;
@@ -1202,7 +1203,7 @@
       setLabel('.footer__nav', labels.footerNav);
       setLabel('.footer__logo-link, .dock__back', labels.home);
       setLabel('a.footer__info-card, a.footer__info-card-head', labels.info);
-      setLabel('.dock__menu-btn', labels.menu);
+      setLabel('#dock, .dock__menu-btn', labels.menu);
       setLabel('.dock__lang-btn', labels.language);
       setLabel('.info-side', labels.documents);
       setLabel('.info-side__list', labels.infoSections);
@@ -2848,6 +2849,12 @@
       }
     });
 
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || dock.dataset.state !== 'open') return;
+      setState(scrollState());
+      menuBtn?.focus({ preventScroll: true });
+    });
+
     // Закрытие по клику вне дока
     document.addEventListener('click', (e) => {
       if (dock.dataset.state !== 'open') return;
@@ -2884,7 +2891,9 @@
     function setState(s) {
       dock.dataset.state = s;
       menuBtn?.setAttribute('aria-expanded', String(s === 'open'));
-      $('#dock-menu')?.setAttribute('aria-hidden', String(s !== 'open'));
+      const menu = $('#dock-menu');
+      menu?.setAttribute('aria-hidden', String(s !== 'open'));
+      if (menu) menu.inert = s !== 'open';
       document.body.classList.toggle('is-menu-open', s === 'open');
       overlay?.classList.toggle('is-on', s === 'open');
     }

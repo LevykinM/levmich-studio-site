@@ -187,6 +187,7 @@
     if (completeCard) {
       completeCard.classList.toggle('is-visible', allRead);
       completeCard.setAttribute('aria-hidden', String(!allRead));
+      completeCard.inert = !allRead;
     }
     if (mobileStatus) {
       const wasAllRead = mobileStatus.classList.contains('is-all-read');

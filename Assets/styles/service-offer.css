@@ -94,10 +94,10 @@
 .offer-related__link img { flex: none; width: 30px; height: auto; }
 .offer-related__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .offer-related__link--website { --related-accent: 169 255 10; }
-.offer-related__link--vibe { --related-accent: 255 0 178; --related-width: 189px; }
+.offer-related__link--vibe { --related-accent: 255 100 204; --related-width: 189px; }
 .offer-related__link--branding { --related-accent: 255 119 0; --related-gap: 10px; }
 .offer-related__link--app { --related-accent: 255 255 0; min-height: 61px; }
-.offer-related__link--bot { --related-accent: 0 81 255; --related-width: 132px; min-height: 61px; }
+.offer-related__link--bot { --related-accent: 100 160 255; --related-width: 132px; min-height: 61px; }
 
 .offer-estimate__controls { min-width: 0; }
 .offer-estimate__controls h2 { max-width: 260px; font-size: clamp(32px, 2.78vw, 40px); line-height: 1; }

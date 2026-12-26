@@ -12,7 +12,7 @@ SERVICES = {
     'branding': '1796202532330', 'app': '1796202545597',
     'bot': '1796202559670', 'other': '1796202572794',
 }
-CHANNELS = {'telegram': 'Telegram', 'vk': 'Р’РљРѕРЅС‚Р°РєС‚Рµ', 'phone': 'РўРµР»РµС„РѕРЅ', 'email': 'Email'}
+CHANNELS = {'telegram': 'Telegram', 'vk': 'ВКонтакте', 'phone': 'Телефон', 'email': 'Email'}
 
 
 def form_payload(payload):

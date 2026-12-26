@@ -11,6 +11,7 @@
 
 .footer.footer--studio .footer__info-card:not(.is-info-complete) { background: #222; border: 0; }
 .footer--studio .footer__socials img { opacity: .8; }
+.footer.footer--studio .footer__meta-disclaimer { color: #888; opacity: 1; }
 
 .cookie-notice {
   position: fixed;
@@ -313,7 +314,7 @@
 
   .footer--studio .footer__meta-disclaimer {
     margin-top: calc(15 * var(--footer-unit));
-    color: #444;
+    color: #888;
     font: 400 calc(11 * var(--footer-unit))/1.35 Onest, sans-serif;
   }
 
