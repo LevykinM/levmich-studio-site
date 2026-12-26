@@ -7,6 +7,7 @@
   const consentVersion = 2;
   const firstNoticeDelay = 750;
   const autoCollapseDelay = 10000;
+  const scrollIdleDelay = 150;
   const posterUrl = '/public/figma-assets/cookie-chocolate.webp';
   const cookieModelUrl = '/public/figma-assets/cookie-chocolate.glb';
   const frameUrl = '/Assets/metrika-frame.html';
@@ -285,6 +286,7 @@
   let collapseAt;
   let manuallyOpened = false;
   let pointerInside = false;
+  let lastPageScroll = -Infinity;
   const motionTiming = { duration: 420, easing: 'cubic-bezier(.22,.61,.36,1)' };
 
   function updateSwitch() {
@@ -603,7 +605,11 @@
   window.addEventListener('resize', positionNotice, { passive: true });
   window.addEventListener('resize', scheduleProtectedArea, { passive: true });
   window.addEventListener('scroll', () => {
-    if (dockLanguage && consent === 'unset' && (view === 'waiting' || view === 'notice')) {
+    const now = performance.now();
+    const starting = now - lastPageScroll > scrollIdleDelay;
+    lastPageScroll = now;
+    // Reopening settings during smooth scrolling should survive the rest of that scroll.
+    if (starting && dockLanguage && consent === 'unset' && (view === 'waiting' || view === 'notice')) {
       show('compact', { ...motionTiming, duration: 240 });
     }
     scheduleProtectedArea();

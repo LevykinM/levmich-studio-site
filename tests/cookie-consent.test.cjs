@@ -187,6 +187,23 @@ test('the first page scroll sends the notice to the dock without recording a cho
   }
 });
 
+test('the dock can reopen settings while page scrolling continues', async t => {
+  const { page, requests } = await fixture(t, { counter: false, reducedMotion: 'no-preference' });
+  await page.goto(origin + '/ru/main/', { waitUntil: 'domcontentloaded' });
+  await panel(page).waitFor();
+  await page.evaluate(() => {
+    const start = performance.now();
+    const motion = setInterval(() => {
+      window.scrollBy(0, 4);
+      if (performance.now() - start > 2400) clearInterval(motion);
+    }, 24);
+  });
+  await launcher(page).click();
+  await reject(page).click({ timeout: 1800 });
+  assert.equal((await consent(page)).choice, 'rejected');
+  assert.deepEqual(requests, []);
+});
+
 test('acceptance gives one counter and one service goal, persists across languages, and revokes across tabs', async t => {
   const { page, context, requests, pageErrors } = await fixture(t);
   await page.goto(origin + '/ru/services/branding/?contact=private%40example.test#private');
