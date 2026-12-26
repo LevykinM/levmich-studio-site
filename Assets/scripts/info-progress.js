@@ -345,7 +345,7 @@
     attributeFilter: ['data-lang'],
   });
 
-  document.querySelectorAll('.footer__info-card').forEach(link => {
+  document.querySelectorAll('a.footer__info-card, a.footer__info-card-head').forEach(link => {
     link.addEventListener('click', event => {
       event.preventDefault();
       read = {};

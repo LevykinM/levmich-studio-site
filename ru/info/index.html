@@ -151,7 +151,8 @@
   </style>
   <link rel="stylesheet" href="/Assets/styles/page-transition.css?v=4" />
   <script src="/Assets/scripts/page-transition.js?v=4"></script>
-  <link rel="stylesheet" href="/Assets/styles/site-footer.css?v=4" />
+  <link rel="stylesheet" href="/Assets/styles/site-footer.css?v=8" />
+  <script src="/Assets/scripts/cookie-consent.js?v=6" defer></script>
 </head>
 <body class="info-page" data-info-id="all">
   <main class="info-layout" id="info-top">
@@ -227,7 +228,7 @@
         <section class="info-doc" id="doc-privacy" data-doc-id="privacy">
           <header class="info-doc__head">
             <h2 class="info-doc__title">Политика конфиденциальности</h2>
-            <p class="info-doc__subtitle">Обработка персональных данных на levmich.studio и при работе над проектами<br/>Версия 2.0. Действует с даты публикации на сайте.</p>
+            <p class="info-doc__subtitle">Обработка персональных данных на levmich.studio и при работе над проектами<br/>Версия 2.1. Действует с даты публикации на сайте.</p>
           </header>
           <section class="info-subsection">
             <h3 class="info-subsection__title">1. Оператор и сфера действия</h3>
@@ -266,9 +267,11 @@
             </div>
           </section>
           <section class="info-subsection">
-            <h3 class="info-subsection__title">6. Данные в браузере и реакции на кейсы</h3>
+            <h3 class="info-subsection__title">6. Данные в браузере, реакции на кейсы и аналитика</h3>
             <div class="info-subsection__body">
               <p class="info-p"><span class="info-p__num">6.1.</span> Сайт использует локальное хранилище и хранилище сессии браузера для выбранного языка, навигации и реакций на кейсы. При использовании отметок «Нравится» технический идентификатор браузера и данные о реакции передаются сервису учёта лайков на сервере в Германии. Данные браузера можно очистить в его настройках.</p>
+              <p class="info-p" id="analytics-cookies"><span class="info-p__num">6.2.</span> Яндекс Метрика и аналитические cookies. Если на сайте настроен счётчик Яндекс Метрики, он загружается только после вашего согласия. Levmich Studio использует статистику посещений и действий, чтобы понимать, как пользуются сайтом, и улучшать его. Сервис получает технические сведения о визите, в том числе IP-адрес, параметры браузера, устройства и экрана, путь просмотренной страницы и события открытия услуги, начала заполнения брифа и подтверждённой отправки заявки. В эти события не включаются контакты, ответы брифа или платёжные данные. Для учёта визитов Метрика может использовать аналитические cookies и идентификаторы, хранящиеся в браузере. О работе сервиса рассказывают <a href="https://yandex.ru/legal/confidential/ru/">политика конфиденциальности Яндекса</a> и <a href="https://yandex.ru/support/metrica/ru/general/cookie-usage">справка о cookies Метрики</a>.</p>
+              <p class="info-p"><span class="info-p__num">6.3.</span> Сайт хранит в браузере ваш выбор для аналитики, версию согласия и дату изменения. Согласие можно дать кнопкой «Принять» или включив переключатель «Аналитические cookies» в карточке «Инфо» в футере. Чтобы прекратить дальнейший сбор, выключите этот переключатель. На страницах без карточки и после успешной отправки брифа выбор можно изменить кнопкой «Настройки cookie». При отзыве сайт очищает доступные ему данные Метрики в браузере. Отзыв не удаляет сведения, ранее переданные Яндексу.</p>
             </div>
           </section>
           <section class="info-subsection">
@@ -496,8 +499,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="Assets/scripts/main-v2.js?v=127" defer></script>
-  <script src="Assets/scripts/info-progress.js?v=15" defer></script>
+  <script src="Assets/scripts/main-v2.js?v=129" defer></script>
+  <script src="Assets/scripts/info-progress.js?v=16" defer></script>
   <script>
     (function() {
       function syncInfoMobileViewport() {

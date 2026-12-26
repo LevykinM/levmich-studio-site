@@ -107,6 +107,13 @@
   details.addEventListener('input', updateCount);
   updateCount();
 
+  function reportBriefStart(event) {
+    if (!event.isTrusted || !['service', 'channel', 'contact', 'details'].includes(event.target.name)) return;
+    form.removeEventListener('input', reportBriefStart);
+    document.dispatchEvent(new Event('levmich:brief-start'));
+  }
+  form.addEventListener('input', reportBriefStart);
+
   function contactProblem() {
     const value = contact.value.trim();
     if (!value) return messages.required;
@@ -188,6 +195,7 @@
       });
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error('Brief delivery failed');
+      document.dispatchEvent(new Event('levmich:brief-success'));
 
       const showSuccess = () => {
         document.querySelector('.brief__content').hidden = true;

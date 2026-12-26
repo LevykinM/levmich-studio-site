@@ -1052,7 +1052,7 @@
         {
           id: 'privacy',
           title: "Privacy Policy",
-          subtitle: "Personal data processing on levmich.studio and during projects<br/>Version 2.0. Effective from publication on the website.",
+          subtitle: "Personal data processing on levmich.studio and during projects<br/>Version 2.1. Effective from publication on the website.",
           sections: [
             ["1. Controller and scope", [
               "Personal data is processed by Mikhail Alekseevich Levykin, a self-employed designer in Yekaterinburg operating as Levmich Studio. This policy covers visits to the website, brief submissions and correspondence about inquiries and orders.",
@@ -1075,8 +1075,10 @@
               "Inquiry data is kept while the inquiry is reviewed and discussed. Order data is kept while the parties perform their obligations, and afterwards to the extent needed for legal requirements, accounting and claims. Once the applicable purposes have been fulfilled, the controller stops processing, deletes or anonymizes the data as required.",
               "The controller limits access to inquiries and project materials to those who need it to process the inquiry, provide the service or perform a legal obligation.",
             ]],
-            ["6. Browser storage and case likes", [
+            ["6. Browser storage, case likes and analytics", [
               "The website uses browser local and session storage for language preferences, navigation and case reactions. When likes are used, a technical browser identifier and reaction data are sent to the like counter on a server in Germany. You can clear browser data in your browser settings.",
+              { id: 'analytics-cookies', html: "Yandex Metrica and analytics cookies. If Yandex Metrica is configured on the site, it loads only with your consent. Levmich Studio uses visit and interaction statistics to understand how visitors use the site and improve it. Metrica receives technical information about a visit, including the IP address, browser, device and screen characteristics, the path of the page viewed, and events for opening a service page, starting the brief and successfully submitting it. These events contain no contact details, brief answers or payment data. Metrica may use analytics cookies and identifiers stored in your browser to count visits. See the <a href=\"https://yandex.ru/legal/confidential/ru/\">Yandex Privacy Policy</a> and <a href=\"https://yandex.ru/support/metrica/en/general/cookie-usage\">Metrica’s cookie documentation</a> for details." },
+              "The site stores your analytics choice, the consent version and the date of the change in your browser. You can consent by selecting “Accept” or turning on “Analytics cookies” in the footer’s Info card. Turn that switch off to stop further collection. On pages without the Info card and after submitting the brief, use the “Cookie settings” button. When you withdraw consent, the site clears Metrica data it can access in your browser. Withdrawal does not delete information already sent to Yandex.",
             ]],
             ["7. Your rights and contact", [
               "You may request information about processing, ask for correction, restriction or deletion where the law provides for it, and withdraw consent where processing relies on it. Send requests to levmichstudio@gmail.com. The controller responds within statutory time limits.",
@@ -1133,12 +1135,15 @@
               <section class="info-subsection">
                 <h3 class="info-subsection__title">${escapeHtml(title)}</h3>
                 <div class="info-subsection__body">
-                  ${items.map((item, index) => `
-                    <p class="info-p">
-                      <span class="info-p__num">${sectionIndex + 1}.${index + 1}.</span>
-                      ${escapeHtml(item)}
-                    </p>
-                  `).join('')}
+                  ${items.map((item, index) => {
+                    const paragraph = typeof item === 'string' ? { html: escapeHtml(item) } : item;
+                    return `
+                      <p class="info-p"${paragraph.id ? ` id="${escapeHtml(paragraph.id)}"` : ''}>
+                        <span class="info-p__num">${sectionIndex + 1}.${index + 1}.</span>
+                        ${paragraph.html}
+                      </p>
+                    `;
+                  }).join('')}
                 </div>
               </section>
             `).join('')}
@@ -1196,7 +1201,7 @@
       setLabel('.services__info', labels.consent);
       setLabel('.footer__nav', labels.footerNav);
       setLabel('.footer__logo-link, .dock__back', labels.home);
-      setLabel('.footer__info-card', labels.info);
+      setLabel('a.footer__info-card, a.footer__info-card-head', labels.info);
       setLabel('.dock__menu-btn', labels.menu);
       setLabel('.dock__lang-btn', labels.language);
       setLabel('.info-side', labels.documents);
